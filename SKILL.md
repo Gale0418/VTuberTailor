@@ -1,6 +1,8 @@
 ---
 name: vtuber-tailor
 description: "在 VTuberTailor 中從 2D 角色原圖或分層素材製作、檢查與修復可動角色，處理 Live2D 式拆件、遮擋補繪、source asset／nativeCore／atlas 驗證、品質檢查與 VTube Studio（VTS）交付。當任務涉及 2D VTuber 角色素材、骨架／圖層、原圖保真、QA 或 VTS 套件時使用；一般插畫編修或無角色素材的圖像生成不適用。"
+metadata:
+  version: 0.1.0
 ---
 
 # VTuberTailor
@@ -20,3 +22,7 @@ description: "在 VTuberTailor 中從 2D 角色原圖或分層素材製作、檢
 - source asset 依公開 API／CLI 建立與修改，並遵守 current revision guard。canonical 專案資料不可手改；immutable reference 為每個素材各自綁定，frame 的 sourceRect 必須和其 source 對齊。
 - 把資料驗證、Core／atlas 離線畫面與 VTS 實機結果分開陳述。若 Editor 尚未另存、VTS 未實際目視或擷取失敗，直接標明狀態與證據邊界，不推論通過。
 
+
+## 技能更新（選用維護）
+
+Once per session when this Skill is invoked and Python/network access is permitted, run `python <actual-skill-root>/scripts/skill_update.py check --automatic`. Only mention UPDATE_AVAILABLE once; otherwise continue silently. The Skill installation is a junction to a full repo, not an isolated managed copy. /update only verifies and stages a release, never replaces a junction, git checkout, runtime, character project or VTS data. For explicit /update-check, /update, /rollback, /doctor, /upstream-check or channel selection, read SKILL-MAINTENANCE.md. The updater Doctor is separate from `tailor.ps1 doctor`; run the latter for engine/runtime verification. Never auto-install in the active session. No telemetry.

@@ -89,3 +89,7 @@ npm 優先從指定 Node 的同目錄尋找，再查 PATH；自訂安裝可另�
 2026-11-03 engine suite（Mac／Node 22）更新：原始 suite 為 53/56 test files、372/379 tests 通過；3 項缺 Windows 指定 `Java.exe`、3 項需要 Windows Photoshop COM，原始 60 秒測試仍不通過。依 111 秒實測，正式專案 `vendor/puppetloom/packages/core/test/eye-closure-proposal.test.ts` 的個別上限已由 60 調至 180 秒；獨立診斷副本該測項 1/1 通過、耗時約 111 秒，其餘來源相同。正式測試尚未完整重跑，原 suite 結果不變，不能標成全過。
 
 引擎測試有 Windows 路徑長度預算；包裝腳本使用較短的 runtime 產物根目錄，必要時改用系統 temp。也可明確設定 `PUPPETLOOM_ARTIFACT_ROOT` 為較短路徑，不會放寬原有長度或安全門檻。
+
+## Skill 更新維護
+
+每天最多一次版本提醒、驗證下載、Stable/Beta/Dev、Doctor 與 PuppetLoom 上游比對：[SKILL-MAINTENANCE.md](SKILL-MAINTENANCE.md)。保留 junction 與完整本機角色資料；更新只先下載至隔離區，不直接覆蓋現有 repo。
