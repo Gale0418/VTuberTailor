@@ -15,3 +15,4 @@
 | MC-009 | 匯出候選並驗收 VTS 實機 | Task | MC-005 | P1 | In Progress | Codex | MC-007,MC-008 | 修正後重播真人複合姿態並檢查臉髮接縫 | 引用、同姿態 Core／atlas、VTS 追蹤與外觀 | — | execution,verification | r48 後續已取得 55/55 有臉輸入，但真人視覺失敗；原 Core 88／VTS 29／重播 8 僅限各自條件。三軸角落睜／閉眼渲染已加入通用 QA，13/13 合成測試通過。 |
 | MC-010 | 對照官方模型、獨立複審與收尾 | Task | MC-005 | P1 | In Progress | Codex | MC-009 | 依已允許的官方教學複審修正版真人複合姿態 | 審查與 smoke 紀錄、未完成事項 checkpoint | — | verification,closeout | 曾做參考模型的視覺比較；後續不讀取或套用受限第三方模型資料。r48 原控制條件的目視結論已被真人截圖推翻，改列 NO-GO／P1；不以輸入映射或幾何誤差通過取代外觀驗收。 |
 | MC-011 | 擴充右側預覽器的可編輯姿態與模型資料 | Task | MC-005 | P1 | In Progress | Codex | — | 修好 X/Y 四象限與臉髮連動後，檢查官方模型網頁預覽和 VTS 接軌 | 合成 invariant、角色同姿態視覺及適用的 Core／VTS 實測 | — | execution,verification | 預設關閉的轉頭預覽試驗已完成基礎測試；角色左右轉頭視覺仍偏弱，未達驗收；官方編輯器功能及 moc3 匯出尚未實現。 |
+| MC-012 | 驗證隔離更新且保留角色工作區 | Task | - | P1 | Review | Codex | - | 推送後核對 main。CodeRabbit 審查本倉 7 檔，未回報問題 | ZIP 逐檔驗證，合成 smoke 19 層、10 PNG | M | maintenance, verification | 限更新工具與本次變更，不代表已發布套件 |

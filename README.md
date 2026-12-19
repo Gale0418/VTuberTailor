@@ -92,4 +92,4 @@ npm 優先從指定 Node 的同目錄尋找，再查 PATH；自訂安裝可另�
 
 ## Skill 更新維護
 
-每天最多一次版本提醒、驗證下載、Stable/Beta/Dev、Doctor 與 PuppetLoom 上游比對：[SKILL-MAINTENANCE.md](SKILL-MAINTENANCE.md)。保留 junction 與完整本機角色資料；更新只先下載至隔離區，不直接覆蓋現有 repo。
+[檢查與下載更新](SKILL-MAINTENANCE.md)只會在隔離區驗證套件，保留現有專案、角色資料與目錄連結。
