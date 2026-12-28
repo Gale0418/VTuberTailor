@@ -1,8 +1,6 @@
 # VTuberTailor｜從一張角色圖到可動 V 皮
 
-保留角色神韻，把原圖與透明素材整理成可追溯的 2D VTuber 模型：拆件、遮擋補繪、像素配準、綁定、疊圖驗收，以及 VTube Studio 交付。
-
-本 repo 本身就是一個完整 Skill。`SKILL.md` 是入口；`references/` 收錄按需流程；`scripts/` 提供可重複執行的工具；`vendor/puppetloom/` 保存包含本次修正的引擎原始碼。執行時不需要另一份 PuppetLoom checkout。此為獨立專案，非 PuppetLoom 官方分支；來源及 AGPL-3.0-or-later 授權見 [NOTICE.md](NOTICE.md)。
+把角色原圖拆成可動部件，補上遮擋區域，再以疊圖比對表情、關節與髮絲的位置。最後匯出給 VTube Studio，實際檢查追蹤時的動作。
 
 ## 實際案例：一張角色圖的製作旅程
 
@@ -16,6 +14,15 @@
 以上三張展示圖由使用者明確指定公開，原像素未重繪或修飾；完整角色專案與個人 VTS 設定仍留在本機。來源與 SHA-256 見 [assets/examples](assets/examples/README.md)。
 
 r32 是早期測試結果；後續 VTube Studio 實測仍發現頭部、五官與髮絲連動及頸部接縫問題，修復與真人追蹤驗收仍在進行。離線渲染圖不能證明角色動作已完成。
+
+## 開始製作
+
+在 Windows 下載完整倉庫，依下方說明準備 PowerShell、Python 和 Node。從 [SKILL.md](SKILL.md) 進入工作流程，先用自己的角色圖建立分層專案。
+
+引擎改自 PuppetLoom，採 [AGPL-3.0-or-later](LICENSE)。角色圖與第三方 SDK 另有使用條件，詳見[來源與授權](NOTICE.md)。
+
+<details>
+<summary>Windows 安裝、匯出與驗收</summary>
 
 ## 本機準備（Windows）
 
@@ -93,3 +100,5 @@ npm 優先從指定 Node 的同目錄尋找，再查 PATH；自訂安裝可另�
 ## Skill 更新維護
 
 [檢查與下載更新](SKILL-MAINTENANCE.md)只會在隔離區驗證套件，保留現有專案、角色資料與目錄連結。
+
+</details>
