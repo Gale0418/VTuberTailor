@@ -17,3 +17,5 @@
 | MC-011 | 擴充右側預覽器的可編輯姿態與模型資料 | Task | MC-005 | P1 | In Progress | Codex | — | 修好 X/Y 四象限與臉髮連動後，檢查官方模型網頁預覽和 VTS 接軌 | 合成 invariant、角色同姿態視覺及適用的 Core／VTS 實測 | — | execution,verification | 預設關閉的轉頭預覽試驗已完成基礎測試；角色左右轉頭視覺仍偏弱，未達驗收；官方編輯器功能及 moc3 匯出尚未實現。 |
 | MC-012 | 驗證隔離更新且保留角色工作區 | Task | - | P1 | Review | Codex | - | 推送後核對 main。CodeRabbit 審查本倉 7 檔，未回報問題 | ZIP 逐檔驗證，合成 smoke 19 層、10 PNG | M | maintenance, verification | 限更新工具與本次變更，不代表已發布套件 |
 | MC-013 | 將 Cubism 全身綁定經驗整理為可重用 Skill 並驗收 | Task | — | P1 | Done | Codex | — | — | cd4833a · Skill 驗證、合成 19 層與 10 PNG、核心回歸 23/23、CodeRabbit 150 檔與複審 3 檔皆 0 issues，詳見 smoke-tests.md | M | execution,verification | 本次整理已認可的製作方法，不改寫早期角色追蹤任務的狀態。 |
+| MC-014 | 複驗主線警示並修補引擎的影像與測試依賴 | Task | — | P1 | Done | Codex | MC-013 | — | 六工作區重建、18 檔 144 項通過，合成圖 10/10 逐位元相同，正式依賴 0 項，開發工具另見 MC-015 | S | maintenance,verification | 只更改已核實的相依版本，保留桌面打包功能。 |
+| MC-015 | 追蹤 Electron 桌面打包工具的剩餘依賴警示 | Task | — | P1 | Backlog | Codex | MC-014 | 查核相容版本，分別驗證 Windows 與 macOS 桌面打包 | 完整 npm audit、兩平台安裝包與啟動測試 | — | maintenance | 1 high、7 moderate。打包鏈仍指定舊版 tar、minimatch 與 semver，不以強制降版或隱藏開發警示結案。 |

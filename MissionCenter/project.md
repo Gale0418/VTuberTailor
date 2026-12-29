@@ -2,7 +2,7 @@
 
 ## Cycle
 
-`cubism-skill-02`（MC-013）
+`cubism-skill-02`（MC-013、MC-014）
 
 ## Goal
 

@@ -1,5 +1,5 @@
 <!-- Generated materialized view. Do not edit directly; rebuild from canonical MissionCenter files. -->
-<!-- mission-center-derived schema=1.0 fingerprint-format=sha256-v2-lf source-fingerprint=9d6b44c54503bc2fffc5f89f3d87b426a2f144d17d7b315c590651d6279055de -->
+<!-- mission-center-derived schema=1.0 fingerprint-format=sha256-v2-lf source-fingerprint=f59bb3de07c385b0f739c4b646fd7a7d65705c2dbec5aef7eadeb9c2dd8739dd -->
 # 當前工作集
 
 - 唯一真實來源: `tasks.md`
@@ -13,3 +13,8 @@
 | MC-010 | 對照官方模型、獨立複審與收尾 | P1 | In Progress | 依已允許的官方教學複審修正版真人複合姿態 | MC-009 | 審查與 smoke 紀錄、未完成事項 checkpoint |  |
 | MC-011 | 擴充右側預覽器的可編輯姿態與模型資料 | P1 | In Progress | 修好 X/Y 四象限與臉髮連動後，檢查官方模型網頁預覽和 VTS 接軌 | — | 合成 invariant、角色同姿態視覺及適用的 Core／VTS 實測 |  |
 | MC-006 | 保存原版並建立 Mac 驗證環境、定位追蹤根因 | P1 | Review | 複核已保存備份、Mac 環境與追蹤根因證據 | — | 備份一致性、引擎 capabilities、輸入與輸出證據 |  |
+
+## 下一步候選
+
+- MC-015 — 追蹤 Electron 桌面打包工具的剩餘依賴警示
+- 以上僅為候選，開始前仍須在 `tasks.md` 升格為 Ready。

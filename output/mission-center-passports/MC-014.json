@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "1.0",
+  "artifactType": "completion-passport",
+  "taskId": "MC-014",
+  "taskDigest": "55a9fb3f6788c98d88366810d90626683669ad5cc62da1ad8dbbaebacab78bfd",
+  "status": "current",
+  "verification": {
+    "result": "pass",
+    "evidenceRefs": [
+      "MissionCenter/smoke-tests.md",
+      "MissionCenter/closeout.md",
+      "vendor/puppetloom/VTUBERTAILOR_CHANGES.md",
+      "vendor/puppetloom/package-lock.json"
+    ]
+  },
+  "findings": []
+}

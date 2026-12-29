@@ -209,3 +209,13 @@
 1. 第一輪回報 review_completed，清單 150/150，0 issues、0 errors。
 2. 本機另以斜切與鏡射重現外框邊長檢查的盲點。修正後只複審 scripts/check_garment_motion.py、tests/test_garment_motion.py 與 references/garment-check.md，清單 3/3，0 issues、0 errors。兩輪共使用兩次額度，未送第三次。
 3. 逐行核對完成事件、審查清單和最終 150 個檔案內容。Windows 預覽、建置、長路徑、測試遺漏與胸章盲點均由本機驗證發現。原始審查輸出留在公開紀錄之外。
+
+## 2026-12-29 · MC-014 · 相依套件修補
+
+- 觸發原因是推送時 GitHub 顯示 44 則既有 Dependabot 警示。這是推送時的數字，與 npm 依套件統計的項目不同。後續套件版本和型別匯入改動在兩輪 CodeRabbit 之後，另以本機測試驗收。
+- 在引擎根目錄以 npm 11.6.2 讀取 package-lock.json。初始 npm audit 為 22 項（4 critical、10 high、8 moderate），只修相容版本的隔離副本為 13 項，另調整 ag-psd、sharp、Vite、Vitest 後為 8 項（0 critical、1 high、7 moderate）。命令 npm audit --omit=dev 為 0。含開發依賴的掃描仍會以非零狀態結束。
+- 依據包含 [ag-psd 的 PSD 解碼修補](https://github.com/advisories/GHSA-6w3r-6hpr-hp6p) 與 [Vite 7 的受影響版本](https://github.com/advisories/GHSA-p4f5-76q4-ffq7)。只調整實際 npm 引擎，未改歷史封存。沒有採用 npm audit fix --force 建議的打包器降版。
+- 剩餘高等級項目是 tar，中等級為 @electron/universal、app-builder-lib、dmg-builder、electron-builder、electron-builder-squirrel-windows、minimatch、semver。後續需在相容版本可用時重測 Windows 安裝包和 macOS 打包鏈。未製作桌面安裝程式。
+- 使用新鎖檔安裝後，第一次 build 因 sharp 型別匯出方式改變而中斷。三處改為具名型別匯入。重建六個 workspace，doctor 必要項目通過。比較升級前後相同合成 PSD 的 19 層、專案指紋、10 張 PNG 檔案雜湊與解碼 RGBA，全部一致。
+- Vitest 5.1.2 執行 18 檔共 144 項通過，涵蓋素材工作流、合成、離線渲染、網格、姿勢、桌面預覽與貼圖。包裝工具重跑 Python 17 通過與 1 跳過，Node 81 通過與 11 跳過。跳過原因同 MC-013。未重跑完整上游、Photoshop 或實機。
+- 最終再以 setup 從新鎖檔重裝，核對安裝狀態記錄的 SHA-256 與鎖檔相符。doctor 必要項目通過，重新產生的專案指紋與 10 張 PNG 均和更新前一致。
