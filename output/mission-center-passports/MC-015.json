@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1.0",
+  "artifactType": "completion-passport",
+  "taskId": "MC-015",
+  "taskDigest": "78fc1877304e24b2c37d8512104714ed8a066a00345d6c88c73de054db72efbe",
+  "status": "current",
+  "verification": {
+    "result": "pass",
+    "evidenceRefs": [
+      "MissionCenter/smoke-tests.md",
+      "MissionCenter/closeout.md",
+      "vendor/puppetloom/VTUBERTAILOR_CHANGES.md",
+      "MissionCenter/dependency-review-2026-12-29.md"
+    ]
+  },
+  "findings": [
+    {
+      "id": "MC015-CR-python",
+      "severity": "High",
+      "disposition": "rejected-with-counterevidence"
+    },
+    {
+      "id": "MC015-CR-profile",
+      "severity": "High",
+      "disposition": "rejected-with-counterevidence"
+    },
+    {
+      "id": "MC015-CR-electron",
+      "severity": "High",
+      "disposition": "rejected-with-counterevidence"
+    },
+    {
+      "id": "MC015-CR-lock",
+      "severity": "High",
+      "disposition": "rejected-with-counterevidence"
+    }
+  ]
+}

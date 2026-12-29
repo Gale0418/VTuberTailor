@@ -219,3 +219,33 @@
 - 使用新鎖檔安裝後，第一次 build 因 sharp 型別匯出方式改變而中斷。三處改為具名型別匯入。重建六個 workspace，doctor 必要項目通過。比較升級前後相同合成 PSD 的 19 層、專案指紋、10 張 PNG 檔案雜湊與解碼 RGBA，全部一致。
 - Vitest 5.1.2 執行 18 檔共 144 項通過，涵蓋素材工作流、合成、離線渲染、網格、姿勢、桌面預覽與貼圖。包裝工具重跑 Python 17 通過與 1 跳過，Node 81 通過與 11 跳過。跳過原因同 MC-013。未重跑完整上游、Photoshop 或實機。
 - 最終再以 setup 從新鎖檔重裝，核對安裝狀態記錄的 SHA-256 與鎖檔相符。doctor 必要項目通過，重新產生的專案指紋與 10 張 PNG 均和更新前一致。
+
+## 2026-12-29 · MC-015、MC-016 · 桌面打包與 Pillow
+
+基準 `2a19047`，修補 `ebd5e88`。[逐項複驗表](dependency-review-2026-12-29.md)保留套件關係、每則 GHSA、版本範圍和遠端狀態。測試使用合成 PSD，未開啟相機、Cubism、VTS 或私人角色。
+
+| 驗證方法 | 預期與實測 |
+| --- | --- |
+| 在引擎目錄執行 `npm ci --no-audit --no-fund`、`npm run build`、`npm ls tar minimatch semver node-gyp electron` | 本機 Node 24.24.0、npm 11.6.2。鎖檔安裝、六個工作區建置及相依樹檢查通過。node-gyp 13.2.0 從空目錄安裝 Node 標頭，確認 node.h、win-x64 的 node.lib。 |
+| `npm audit` 與 `npm audit --omit=dev` | 完整掃描由 1 高、7 中降為 0 項。略過開發依賴的掃描維持 0 項。 |
+| 主程式與選用分層環境分別執行 `python -m pip check` | 兩者均無相依衝突，分層工具的 31 項測試全數通過。主環境 Python 3.13.11。 |
+| `./scripts/test.ps1`、WSL 的 `python3 -B -m unittest discover -s tests -p test_archive_workspace.py`、引擎指定 Vitest 回歸 | Windows Python 18 項通過，1 項因建立符號連結權限跳過，WSL 封存測試 4/4 通過。Node 81 項通過，11 項選用 Web Core 測試跳過。引擎 18 檔 144/144 通過。 |
+| `./scripts/tailor.ps1 doctor` 及 `./scripts/tailor.ps1 smoke` | 必要檢查通過。前後 19 層專案指紋相同，10/10 PNG 逐檔 SHA-256 相同。選用 Java 匯出器未配置。 |
+| Skill 驗證及 `python scripts/skill_update.py package --repo-root . --out <隔離路徑>.zip` | 驗證成功，檢查 468 個檔案對應清單雜湊、指南連結、角色與素材邊界。未發布 Release。 |
+| [Windows x64 建置與啟動](https://github.com/Gale0418/VTuberTailor/actions/runs/52434117475/job/162200745587) | GitHub 全新環境產生非空的 NSIS 安裝包。本機與 Runner 都以 `scripts/check_desktop_package.mjs` 直接啟動打包後的程式，驗證隔離 profile、Electron 42.11.18、編輯畫面與透明雜訊預設關閉。未執行系統安裝、解除安裝或正式簽章。 |
+| [macOS arm64 建置與啟動](https://github.com/Gale0418/VTuberTailor/actions/runs/52434117475/job/162200746026) | 在 macOS 15 Runner 以全新環境安裝、建置並封裝 ZIP，用 ditto 解壓後實際啟動其中的應用程式。與 Windows 相同的隔離設定及編輯畫面檢查通過。未做公證或正式簽章。 |
+
+另在引擎目錄執行 npm run typecheck，六個工作區皆通過。本機也完整建立 Windows x64 安裝包，使用 generate-update-manifest.mjs 產生更新清單後獨立重算，大小 159,600,581 位元組，SHA-256 為 141f96395294955169bb1a3d6c6f1da4992c93c4ced5306856f9ff1a4ccf4080，皆與清單相符。安裝包和更新清單只供本機測試。
+
+補測 @electron/universal 的單一架構檔名規則。該工具只支援 macOS，直接呼叫內部函式時 Windows 路徑分隔符會使查找失敗。WSL 以兩個合成 ASAR 測到同一程序立即回讀可能早於串流寫入完成。分開寫入、合併、回讀程序後，minimatch 11.0.30 的符合及拒絕案例均通過，合併檔內容一致。此項只測合成資料，沒有建立雙架構 Mach-O。
+
+### CodeRabbit 複核
+
+本輪一次審查 10 個小檔，排除產生的鎖檔與大型資產。4 項均標為 Major。逐項查過，沒有重現所擔心的版本或設定衝突。暫存審查目錄已清理。
+
+| 核對項目 | 反證 |
+| --- | --- |
+| python · `requirements.txt` | Pillow 13 需要 Python 3.11 以上。主環境文件已要求 3.12 以上，符合鎖定版 NumPy。OTA 工作使用 3.11 且不安裝影像環境。選用分層指令檢查 3.11 以上。 |
+| profile · `scripts/check_desktop_package.mjs` | `apps/desktop/electron/main.ts` 在初始化時優先取用 PUPPETLOOM_E2E_USER_DATA，沒有開發模式限制。實機檢查 app.isPackaged 與 app.getPath('userData') 都符合預期。 |
+| electron · `build/windows/electron-builder.yml` | 依賴宣告、鎖檔、實際安裝與打包程式的版本皆為 42.11.18。 |
+| lock · `vendor/puppetloom/package.json` | 送審範圍外的鎖檔有同步更新。本機及 Windows Runner 均以 npm ci 全新安裝，npm ls 確認覆寫只落在指定的版本範圍。 |

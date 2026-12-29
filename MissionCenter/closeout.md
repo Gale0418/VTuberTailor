@@ -1,14 +1,14 @@
 # Closeout
 
 - Schema: 1.0
-- Cycle: cubism-skill-02-deps
-- Closed at: 2026-12-29T10:02:20+08:00
+- Cycle: desktop-015
+- Closed at: 2026-12-29T10:48:19+08:00
 - Fingerprint format: mission-center-closeout-v2
-- Source fingerprint: 4f00a82a2f891e6db7b75b77e995ebe6708c08947a3083a8f4e182454fd2dc29
-- Tasks: 15
-- 摘要: VTuberTailor 0.2.0 整理 Cubism 轉頭、全身與衣物指南，新增座標回歸檢查，另修復影像與測試依賴。
-- 已完成: MC-013 完成工具及製作指南，兩輪 CodeRabbit 審查 150 與 3 檔，各 0 issues。MC-014 在審查後另更新套件與型別匯入，npm audit --omit=dev 回報 0。
-- 未完成: MC-015 仍有 8 項開發打包工具警示。未驗證安裝包、選用的 PurismCore Web、原生匯出或真人追蹤。
-- 風險: 不能用合成結果代替新角色的原畫與現場動態對照。npm 項目與 GitHub 警示計數不可互換。
-- 冒煙測試: 詳見 MissionCenter/smoke-tests.md。建置六個 workspace，合成 19 層與 10 張 PNG 完全一致。指定引擎測試 144/144，Python 17 通過 1 跳過，Node 81 通過 11 跳過，WSL 補驗連結。
-- 回顧: 轉頭須看中間幀。胸章須查對角線與翻面。套件修補先做隔離試算，按相同素材重建比對。
+- Source fingerprint: c98788761874354d20db4a58566e231f9729db704063b711ca6a54d80586bf23
+- Tasks: 16
+- 摘要: 本輪核對桌面打包和影像依賴。修補 ebd5e88 已推送 main，逐項證據見 dependency-review-2026-12-29.md。
+- 已完成: MC-015 完整與正式 npm audit 都為 0。Windows x64、macOS arm64 均建立套件並隔離啟動。GitHub 自動確認 43 則已修復。CodeRabbit 的 4 項疑慮均有反證。
+- 未完成: MC-016 追蹤上游尚未修補的 Pillow ImageMath 中風險 #44。未做系統安裝與簽章、選用 PurismCore Web、原生匯出及真人追蹤驗收。
+- 風險: PNG 檢查與疊圖不載入 ImageMath，仍需等上游修補及重新掃描。打包工具升版後應重新評估相依覆寫。
+- 冒煙測試: 六工作區建置和型別檢查、引擎 144 項與分層 31 項通過。19 層專案指紋和 10 張 PNG 一致。Python 18 項通過，WSL 補驗符號連結。Node 81 項通過、11 項選用測試跳過。
+- 回顧: 依清單和公告編號對帳。保留打包器，限縮依賴覆寫的範圍，再驗證實際輸出、啟動和既有功能。
