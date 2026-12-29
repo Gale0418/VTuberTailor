@@ -1,7 +1,7 @@
 import { createHash, randomUUID } from "node:crypto";
 import { copyFile, mkdir, readFile, readdir, rename, writeFile } from "node:fs/promises";
 import { basename, dirname, join, parse, resolve } from "node:path";
-import sharp from "sharp";
+import sharp, { type OverlayOptions } from "sharp";
 import { makeAssetRequests } from "./assets.js";
 import { PuppetLoomError } from "./errors.js";
 import { renderProjectPosePng } from "./offline-render.js";
@@ -183,7 +183,7 @@ async function writePoseSheet(output: string, imported: ImportedPsd, project: Pu
   const cellHeight = 240;
   const columns = 4;
   const rows = 4;
-  const composites: sharp.OverlayOptions[] = [];
+  const composites: OverlayOptions[] = [];
   for (let index = 0; index < project.quality.poseValidations.length; index += 1) {
     const pose = project.quality.poseValidations[index]!;
     const specification = safetyPoses.find((candidate) => candidate.id === pose.id) ?? safetyPoses[0]!;

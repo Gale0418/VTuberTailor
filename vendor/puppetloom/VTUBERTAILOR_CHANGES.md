@@ -99,3 +99,5 @@ CLI 工作區 helper 讀取子程序 stdout/stderr 時使用 UTF-8 stream decode
 2026-12-29 桌面預覽打包修正。編輯器改由既有 `@puppetloom/core/browser` 匯入 `resolveParameterValues`，避免 Vite 載入依賴 Node 檔案系統的 PSD 等模組。參數解析邏輯維持不變。新增 Vite 記憶體打包測試，遇到直接或間接匯入 Node 內建模組時即失敗。
 
 2026-12-29 縮短校正網格測試專用的暫存目錄和合成鍵名稱，避免 Windows 上歷史版本證據的 PNG 路徑過長。保持原有還原檢查及輸出隔離，未修改產品路徑限制。
+
+2026-12-29 影像與測試依賴維護。鎖檔使用 ag-psd 31.0.3、sharp 0.35.6、Vite 7.3.8、Vitest 5.1.2，更新相容的間接依賴。agent-evidence、project-create、render-suite 從 sharp 匯入 OverlayOptions 型別，保留合成參數與原始運算。重建六個 workspace，18 個測試檔共 144 項通過。合成 PSD 的 19 層、10 張 PNG 與更新前一致。一般使用依賴的 npm audit --omit=dev 為零項，含開發工具時仍有 Electron 打包鏈的 8 項。未強制降版打包器或跨主要版本覆寫其內部依賴。

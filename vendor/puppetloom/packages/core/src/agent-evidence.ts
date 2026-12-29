@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
-import sharp from "sharp";
+import sharp, { type OverlayOptions } from "sharp";
 import { neutralMotionState } from "./deform.js";
 import { ModelPhysicsController } from "./model.js";
 import { loadProjectTextureSources, renderProjectPoseWithSources } from "./offline-render.js";
@@ -94,7 +94,7 @@ function selectedPreviews(previews: AuthoringPreview[]): AuthoringPreview[] {
 async function checkerboard(): Promise<Buffer> {
   const cell = 22;
   const cells = Math.ceil(panelSize / cell);
-  const overlays: sharp.OverlayOptions[] = [];
+  const overlays: OverlayOptions[] = [];
   for (let y = 0; y < cells; y += 1) for (let x = 0; x < cells; x += 1) if ((x + y) % 2 === 0) overlays.push({
     input: { create: { width: cell, height: cell, channels: 4, background: { r: 35, g: 43, b: 57, alpha: 1 } } },
     left: x * cell,

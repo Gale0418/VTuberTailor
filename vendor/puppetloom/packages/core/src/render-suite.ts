@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
-import sharp from "sharp";
+import sharp, { type OverlayOptions } from "sharp";
 import { agentRegionCrop, agentTargetRegion } from "./agent-evidence.js";
 import { modelAgentPartDefinitions } from "./agent.js";
 import { neutralMotionState } from "./deform.js";
@@ -145,7 +145,7 @@ async function renderSheet(samples: Sample[], imagePaths: string[], output: stri
   const cellWidth = imageSize;
   const cellHeight = imageSize + labelHeight;
   const rows = Math.ceil(samples.length / columns);
-  const overlays: sharp.OverlayOptions[] = [];
+  const overlays: OverlayOptions[] = [];
   for (let index = 0; index < samples.length; index += 1) {
     const column = index % columns;
     const row = Math.floor(index / columns);
