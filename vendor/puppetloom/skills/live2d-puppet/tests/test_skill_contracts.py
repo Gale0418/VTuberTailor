@@ -42,7 +42,7 @@ def completed_checks(*, repair: str | None = None, fail: str | None = None) -> l
 class SkillContractTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
-        cls.skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")
+        cls.skill = (ROOT / "UPSTREAM-SKILL.md").read_text(encoding="utf-8")
         cls.workflow = (ROOT / "references" / "from-zero-workflow.md").read_text(encoding="utf-8")
         cls.source_art = (ROOT / "references" / "source-art-and-layering.md").read_text(encoding="utf-8")
         cls.local_see_through = (ROOT / "references" / "see-through-local-deployment.md").read_text(encoding="utf-8")
@@ -233,11 +233,11 @@ class SkillContractTests(unittest.TestCase):
             self.assertIn(phrase, client)
         self.assertNotIn("import requests", client)
         self.assertNotIn("gradio_client", client)
-        for phrase in ("D:\\Tools\\Python310\\python.exe", "SplitLimbs", "ReviewPsd", "FinalizeReview", "-Check"):
+        for phrase in ("$PythonPath", "SplitLimbs", "ReviewPsd", "FinalizeReview", "-Check"):
             self.assertIn(phrase, wrapper)
         self.assertIn("[int]$Resolution = 1024", wrapper)
         self.assertIn('parser.add_argument("--resolution", type=int, default=1024)', client)
-        self.assertIn("Pillow==12.2.0", requirements)
+        self.assertIn("Pillow==13.0.0", requirements)
         self.assertIn("psd-tools==1.17.4", requirements)
 
     def test_source_preparation_preserves_original_and_creates_an_explicit_opaque_upload(self) -> None:

@@ -22,6 +22,8 @@ param(
   [ValidateRange(30, 3600)]
   [int]$TimeoutSeconds = 900,
 
+  [string]$PythonPath,
+
   [switch]$Check
 )
 
@@ -29,9 +31,12 @@ $ErrorActionPreference = "Stop"
 if ([string]::IsNullOrWhiteSpace($OutputRoot)) {
   $OutputRoot = Join-Path $PSScriptRoot "..\runtime\see-through"
 }
-$pythonPath = "D:\Tools\Python310\python.exe"
-if (-not (Test-Path -LiteralPath $pythonPath)) {
-  $pythonPath = (Get-Command python.exe -ErrorAction Stop).Source
+if ([string]::IsNullOrWhiteSpace($PythonPath)) {
+  $PythonPath = (Get-Command python.exe -CommandType Application -ErrorAction Stop).Source
+}
+& $PythonPath -c "import sys; sys.exit(0 if sys.version_info >= (3, 11) else 1)"
+if ($LASTEXITCODE -ne 0) {
+  throw "Use -PythonPath with Python 3.11+ and install requirements-layering.txt."
 }
 
 $scriptPath = Join-Path $PSScriptRoot "acquire_layered_psd.py"
@@ -70,5 +75,5 @@ $pythonArguments += @(
   "--timeout", $TimeoutSeconds
 )
 
-& $pythonPath @pythonArguments
+& $PythonPath @pythonArguments
 exit $LASTEXITCODE

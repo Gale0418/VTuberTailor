@@ -101,3 +101,5 @@ CLI 工作區 helper 讀取子程序 stdout/stderr 時使用 UTF-8 stream decode
 2026-12-29 縮短校正網格測試專用的暫存目錄和合成鍵名稱，避免 Windows 上歷史版本證據的 PNG 路徑過長。保持原有還原檢查及輸出隔離，未修改產品路徑限制。
 
 2026-12-29 影像與測試依賴維護。鎖檔使用 ag-psd 31.0.3、sharp 0.35.6、Vite 7.3.8、Vitest 5.1.2，更新相容的間接依賴。agent-evidence、project-create、render-suite 從 sharp 匯入 OverlayOptions 型別，保留合成參數與原始運算。重建六個 workspace，18 個測試檔共 144 項通過。合成 PSD 的 19 層、10 張 PNG 與更新前一致。一般使用依賴的 npm audit --omit=dev 為零項，含開發工具時仍有 Electron 打包鏈的 8 項。未強制降版打包器或跨主要版本覆寫其內部依賴。
+
+2026-12-29 桌面打包與選用的分層工具。package.json 和 npm 鎖檔僅在 app-builder-lib 相依樹指定 minimatch 11.0.30、semver 7.8.6、tar 8.2.3，並讓 @electron/rebuild 採用可搭配新版 tar 的 node-gyp 13.2.0。electron-builder 保持 26.18.1，打包設定的 Electron 與安裝版本統一為 42.11.18。分層工具更新至 Pillow 13.0.0，PowerShell 改用指定的 -PythonPath 或 PATH 內的 Python 3.11 以上版本，同步修正分層指南與測試讀取的檔名。驗收與剩餘風險見倉庫根目錄下 MissionCenter 的相依套件紀錄。

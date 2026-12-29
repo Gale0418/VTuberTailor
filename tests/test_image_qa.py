@@ -1,5 +1,6 @@
 import hashlib
 import json
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -14,6 +15,25 @@ import inspect_rgba
 
 
 class ImageQATests(unittest.TestCase):
+    def test_png_qa_does_not_need_pillow_imagemath(self):
+        # GHSA-rr9w-vmjp-9cg9: exercise our actual image operations in a fresh interpreter.
+        program = """
+import sys
+from pathlib import Path
+from PIL import Image
+import compare_overlay, inspect_rgba
+root = Path(sys.argv[1])
+source = root / "input.png"
+Image.new("RGBA", (16, 16), (24, 96, 140, 128)).save(source)
+inspect_rgba.inspect(source)
+compare_overlay.compare(source, source, root / "overlay",
+                        {"scale": 1, "tx": 0, "ty": 0}, [], [255, 255, 255])
+if "PIL.ImageMath" in sys.modules:
+    raise SystemExit("Reassess the ImageMath advisory before using this path")
+"""
+        subprocess.run([sys.executable, "-B", "-c", program, str(self.root)],
+                       cwd=Path(__file__).resolve().parents[1] / "scripts", check=True)
+
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.root = Path(self.tmp.name)

@@ -55,7 +55,7 @@ description: "使用 PuppetLoom 让外部 Agent 通过 CLI 从分层角色 PSD �
 - `references/cubism-bridge-workflow.md`：官方格式边界、参数映射、Editor 版本与授权、严格同步、侧车生成、最终目录和视觉验收。
 - `scripts/invoke_puppetloom.ps1`：定位 PuppetLoom、必要时构建并原样转发包括 `psd repair/review/finalize` 在内的 CLI 命令和退出码。
 - `scripts/acquire_layered_psd.ps1`、`scripts/acquire_layered_psd.py` 与 `scripts/finalize_psd_review.py`：通过 ModelScope See-Through 的公开 Gradio API 上传已获准原图，或在本地复核用户带回的原图和 PSD；生成原图与实际上传副本、归一化原图、带名称预览、真实可见图层重组、对照图、检查记录和一次传输重试证据，并确定性定稿三档视觉结论。它们不启动或安装本地 See-Through 推理服务。
-- `requirements-layering.txt`：PSD 重组与对照图所需、已在 `D:\Tools\Python310` 验证的 Pillow 和 psd-tools 版本。
+- `requirements-layering.txt`：PSD 重组与对照图所需、以 Python 3.11 以上版本安裝的 Pillow 和 psd-tools。請啟用安裝這兩項依賴的虛擬環境，或將其 python.exe 傳給 acquire_layered_psd.ps1 的 -PythonPath。
 - `scripts/demo_puppetloom.ps1` 与 `scripts/demo_puppetloom.mjs`：通过 CLI 驱动真实 Electron 完成可录制的只读演示，并按需保持窗口。
 - `scripts/file_budget.py`：Skill 自我修改前后的本地活动文本预算门槛。
 

@@ -1,6 +1,6 @@
 appId: com.puppetloom.desktop
 productName: PuppetLoom
-electronVersion: 42.10.0
+electronVersion: 42.11.18
 copyright: Copyright © 2026 PuppetLoom contributors
 asar: true
 asarUnpack:
