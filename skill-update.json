@@ -2,7 +2,7 @@
   "schema": 1,
   "repository": "Gale0418/VTuberTailor",
   "skill": "vtuber-tailor",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "mode": "checkout",
   "auto_check": true,
   "private": false,
@@ -15,7 +15,6 @@
     "LICENSE",
     "NOTICE.md",
     "README.md",
-    "upstream.json",
     "agents",
     "assets",
     "lib",
@@ -23,12 +22,6 @@
     "requirements-lock.txt",
     "requirements.txt",
     "scripts",
-    "tests",
-    "vendor"
-  ],
-  "upstream": {
-    "repository": "CheshireMew/PuppetLoom",
-    "commit": "d12c3fc6233a35285a53478ef6dff6941cdd3c10",
-    "branch": "main"
-  }
+    "tests"
+  ]
 }

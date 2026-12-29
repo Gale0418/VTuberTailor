@@ -1,6 +1,6 @@
 interface:
-  display_name: "VTuberTailor｜原畫到 V 皮"
-  short_description: "從立繪拆件、Cubism 大角度轉頭與全身物理到 VTS 疊圖驗收"
-  default_prompt: "使用 $vtuber-tailor 檢查並完成這個 2D VTuber 角色任務。"
+  display_name: "VTuberTailor｜Live2D Cubism 綁定與驗收"
+  short_description: "在 Cubism 調整大角度轉頭、表情與全身物理，再逐幀疊圖和試播"
+  default_prompt: "使用 $vtuber-tailor 檢查我的 Live2D Cubism 工程，對照原畫修正轉頭和回正。"
 policy:
   allow_implicit_invocation: true

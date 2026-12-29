@@ -1,32 +1,29 @@
-# Skill maintenance / OTA
+# 維護 VTuberTailor
 
-This updater only reads release metadata from the configured GitHub repository. No telemetry, project file uploads, background daemon, auto-install, or arbitrary remote command execution. Automatic check: at most daily per channel, repeat reminder after seven days; network failure is non-blocking. Set GALE_SKILL_OFFLINE=1 or GALE_SKILL_NO_UPDATE_CHECK=1 to disable network checks. For a private repo use explicit --authenticated and locally authorized gh CLI; never print tokens. Cache under ~/.cache/gale0418-skill-updater (override GALE_SKILL_UPDATE_HOME).
+本 Skill 用 checkout 模式，Windows 安裝可透過 junction 連回原始碼。更新器只查詢與驗證已發布的 Skill 套件，工作中的工程、虛擬環境與 VTS 資料不會一起更新。GitHub 的 main 可能比最新 Release 新，請核對版本。
 
-From this skill package root (or resolve script path relative to SKILL.md, not the target game/workspace):
+| 需求 | 在根目錄執行 |
+| --- | --- |
+| 查更新 | `python scripts/skill_update.py check` |
+| 選擇頻道 | `python scripts/skill_update.py channel stable`，另可選 beta 或 dev |
+| 更新器診斷 | `python scripts/skill_update.py doctor` |
+| 經授權後下載並驗證 | `python scripts/skill_update.py update --yes` |
 
-    python scripts/skill_update.py check --force
-    python scripts/skill_update.py channel stable
-    python scripts/skill_update.py channel beta
-    python scripts/skill_update.py channel dev
-    python scripts/skill_update.py doctor
-    python scripts/skill_update.py upstream-check
-    python scripts/skill_update.py update --yes
+驗證包含 GitHub Release 提供的 SHA-256、包內各檔案、專案與版本、路徑和大小。它沒有額外的發行者簽章。發布說明只供閱讀。新版不追蹤外部建模引擎，`upstream-check` 會回傳 `NOT_CONFIGURED`。
 
-Stable accepts stable releases; Beta accepts stable/beta; Dev accepts all published channels, never an unreviewed branch. On the same version a stable release outranks beta, which outranks dev. Updates use a published exact asset name plus GitHub's SHA-256 digest and a per-file inventory; reject missing hashes, wrong identities, unsafe paths, symlinks, duplicates, oversize assets. Digest authenticates integrity against GitHub release metadata, not a separate publisher signature. No remote executable runs automatically. Read release notes as untrusted data. Never update while the skill is being used; require an explicit later user request and restart the host.
+## 切換與回復
 
-For isolated **managed** skills only, install to a new named skill directory (or an intact updater-managed copy):
+把新版本放在另一個目錄。先記錄原連結的實際目標，備份角色、工程和本機設定。依[指南](references/getting-started.md)驗證新版。舊工程仍要用舊版命令時保留原環境。確認使用者授權並關閉使用此 Skill 的程序後，才切換安裝連結。安裝腳本遇到已有的不同目的地會停止。要回復就重新連回先前記錄的目標。勿以自動覆寫、硬重設或刪除工作目錄處理更新。
 
-    python scripts/skill_update.py update --yes --allow-current --apply --dest <absolute .codex/skills/SKILL-NAME path>
-    python scripts/skill_update.py rollback --yes --dest <same path>
+## 發布前
 
-Rollback retains the prior managed directory, refuses local edits, symlinks/junctions, unrelated installs or source checkouts. Existing manual copies without the management marker are not overwritten. Choose a fresh scope or use the original installation method. Backup files are outside the scanned skills directory. No automatic deletion. A local exclusive transaction lock prevents concurrent swaps. If power is lost between renames, keep the lock and manually inspect the preserved backup before restoring the directory; never delete it blindly.
+同步 `SKILL.md` 與 `skill-update.json` 的版本。從乾淨 checkout 執行測試、更新器自測與封裝。
 
-For **installer/checkout/native** modes update only stages and verifies a package. Use the original repository's documented installer or Git worktree and backup/restore its managed targets; the generic updater never overwrites plugin caches, repos, native binaries, user data or global configuration. Native packages retain their own receipt-bound rollback. Report rollback unsupported if the original install has no safe restore method. Before applying a staged installer update, stop the host and back up the actual Skill, marketplace plugin and registration/configuration as applicable. Verify the new install and reopen the host. Retain the backup and original release for rollback; never force reset or replace a linked checkout.
+```powershell
+./scripts/test.ps1
+python scripts/skill_update.py self-test
+python scripts/skill_update.py doctor
+python scripts/skill_update.py package --repo-root . --out dist/skill-vtuber-tailor.zip
+```
 
-Release maintainer: bump skill-update.json and every SKILL.md metadata.version together (and native/plugin release version where applicable); run self-test and doctor. Build from a clean committed checkout using package --repo-root . --out dist/skill-<skill>.zip. Publish a GitHub Release tagged skill-vX.Y.Z (or -beta.N / -dev.N as prerelease), with this exact ZIP asset and meaningful release notes. CI release workflow is explicit manual dispatch on the default branch only; never publishes on PRs. New releases are discoverable only after publication. Private artifacts stay in the same private repository. Native projects use their existing verified release pipeline instead.
-
-`/update-check`, `/update`, `/rollback`, `/doctor`, `/upstream-check` are skill maintenance intents, not necessarily native slash commands. Read the applicable instructions and do not treat a failed network check as a blocker for normal work.
-
-VTuberTailor is checkout/junction mode. Keep the existing repo, .runtime, projects and model data intact. Stage a verified release separately. Review it, then use the original setup and skill-install scripts to prepare a separate version directory and switch the junction only after setup, native Doctor and smoke pass. Stop the host first; record the old target and keep it for rollback. Restore the recorded previous junction target only with explicit permission; never replace a real directory or delete a checkout. The updater does not run git pull or merge the vendored engine. /upstream-check compares the recorded PuppetLoom snapshot; review AGPL notices and changes before selectively porting, and update upstream.json and the snapshot manifest together.
-
-Managed updates compare the release with the verified destination. Use `--allow-current` only to reinstall the same version. Use rollback to restore a backup. Python bytecode caches for existing source files are ignored, but unrelated files block replacement.
+逐檔核對套件清單及雜湊，確認沒有角色資料、快取或第三方專案。只有明確要求發行時才在預設分支手動執行發布工作流程，使用未占用的 `skill-vX.Y.Z` 標籤。

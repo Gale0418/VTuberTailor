@@ -1,19 +1,12 @@
 [CmdletBinding()]
-param([switch]$Engine)
+param()
 . (Join-Path $PSScriptRoot 'common.ps1')
-$node = Get-TailorNode
-Set-TailorEnvironment -Node $node
+$env:VTUBERTAILOR_PWSH = (Get-Process -Id $PID).Path
 Push-Location $script:TailorRoot
 try {
-    & (Get-TailorPython) -m unittest discover -s tests -p 'test_*.py' -v
-    if ($LASTEXITCODE -ne 0) { throw 'Python helper tests failed.' }
-    & $node --test 'tests/*.test.mjs' 'tests/*.test.js'
-    if ($LASTEXITCODE -ne 0) { throw 'Node helper tests failed.' }
-    if ($Engine) {
-        Push-Location $script:EngineRoot
-        try {
-            & $node (Join-Path $script:EngineRoot 'node_modules/vitest/vitest.mjs') run --config vitest.config.ts packages
-            if ($LASTEXITCODE -ne 0) { throw 'Engine unit tests failed.' }
-        } finally { Pop-Location }
-    }
+    & (Get-TailorPython) -B -m unittest discover -s tests -p 'test_*.py' -v
+    if ($LASTEXITCODE) { throw 'Python helper tests failed.' }
+    $tests = @(Get-ChildItem -LiteralPath tests -File | Where-Object { $_.Name -match '\.test\.m?js$' })
+    & (Get-TailorNode) --test @($tests.FullName)
+    if ($LASTEXITCODE) { throw 'Node helper tests failed.' }
 } finally { Pop-Location }

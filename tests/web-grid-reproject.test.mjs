@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { DEFAULT_LIMITS, reprojectWebGrid } from '../scripts/native/web-grid-reproject.mjs';
+import { DEFAULT_LIMITS, reprojectWebGrid } from '../lib/web-grid-reproject.mjs';
 
 function gridPoints(columns, rows) {
   const points = [];

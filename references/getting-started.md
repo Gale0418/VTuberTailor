@@ -1,69 +1,35 @@
-# 安裝與指令
+# 開始使用
 
-已有 Cubism 工程，可直接讀[綁定與驗收](cubism-rigging.md)。只跑[衣物檢查](garment-check.md)需要 Python 標準庫。下列安裝供完整工具鏈使用。
+## 直接在 Cubism 製作
 
-## 本機準備（Windows）
+先開啟 Live2D Cubism Editor，另存工程副本。只有立繪時先看[拆件](source-art-and-parts.md)，已有模型就從[三分之四側臉](large-angle-turns.md)開始。純閱讀與手動綁定無須安裝下面的工具。
 
-需要 PowerShell 7.4+、Python 3.12+，以及引擎支援的 Node 24.22.1（24.x）或 >=26.12.1。預設安裝的鎖定 NumPy 版本要求 Python 3.12 以上。MOC/CMO3 匯出另需要 Java 21+；官方 Core 驗證使用你已安裝的 VTube Studio／Cubism Core DLL。
+## 把這份指南裝成 Codex Skill
 
-```powershell
-git clone https://github.com/Gale0418/VTuberTailor.git
-cd VTuberTailor
-./scripts/tailor.ps1 setup -NodePath <node.exe> -PythonPath <python.exe>
-# 若要匯出 Cubism：
-./scripts/tailor.ps1 setup -JavaPath <java.exe> -WithExporter
-./scripts/tailor.ps1 doctor --require-exporter --json
-./scripts/install_skill.ps1
-```
+Windows 上在倉庫根目錄用 PowerShell 7.4 以上版本執行 `./scripts/install_skill.ps1`。它建立指向本機目錄的連結，遇到現有的其他安裝會停止。重新開啟 Codex 後可用 `$vtuber-tailor`。請將倉庫放在穩定的位置。
 
-首次 setup 把 Node/npm 複製進本專案的 `.runtime/`，以 lockfile 建立新的 workspace links、建置引擎，並建立 Python QA venv。原生 exporter 的依賴以鎖定 SHA-256 驗證，在本機 cache 取得，SDK binary 不放進 GitHub。`setup` 可重跑；變更 package lock 時才重裝 npm 依賴，使用 `-ForceInstall` 可明確重建。
+## 要比較原畫與回正畫面
 
-npm 優先從指定 Node 的同目錄尋找，再查 PATH；自訂安裝可另傳 `-NpmCliPath <npm/bin/npm-cli.js>`。搬動 repo 後，重跑 `setup -WithExporter`，更新本機 exporter 的絕對 cache 路徑。
-
-`install_skill.ps1` 在使用者的 Codex skills 目錄建立指向完整 repo 的 junction。不要只複製 `SKILL.md`：本 Skill 的 scripts 和 vendor 是必要資源。重新開啟或重新整理 Skill 後，以 `$vtuber-tailor` 使用。
-
-可用 `-Destination <實際 skills 目錄/vtuber-tailor>` 指定其他 Skill 探索位置（例如新版 Codex 的使用者 `.agents/skills`），避免安裝多個同名副本。
-
-## 工具入口
+需要 Python 3.12 以上。以下命令在倉庫根目錄執行，會把 Pillow、NumPy 安裝到專案的 `.runtime/python` 虛擬環境。
 
 ```powershell
-./scripts/tailor.ps1 help
-./scripts/tailor.ps1 engine capabilities --json
-./scripts/tailor.ps1 smoke --output <新的測試資料夾>
-./scripts/tailor.ps1 inspect <RGBA.png> --roi <x,y,width,height> --panels <檢查圖.png>
-./scripts/tailor.ps1 compare <原圖.png> <成品.png> --out <新的疊圖目錄> --scale 1 --tx 0 --ty 0
-./scripts/tailor.ps1 verify-native --project <模型目錄> --export <匯出目錄> --core <Live2DCubismCore.dll>
-./scripts/tailor.ps1 package-vts --export <匯出目錄> --output <新套件目錄> --name <角色名> --preset <既有model.vtube.json>
+./scripts/tailor.ps1 setup
+./scripts/tailor.ps1 doctor --json
+./scripts/tailor.ps1 smoke
 ```
 
-傳給 `engine` 的專案／輸入／輸出請用絕對路徑，因引擎命令以 vendor 目錄為工作目錄。各工具的 `--help` 列出精確參數；`register` 是 `engine assets register` 的簡寫。
+- 若有多個 Python，可在第一次設定時加 `-PythonPath '完整的 Python 執行檔路徑'`。既有虛擬環境會沿用。需要更換版本時先備份並移開舊環境。
+- `doctor` 會檢查影像套件能否載入，並列出選用的 Node.js。`smoke` 用合成圖片測試相同畫面及已知的單像素差異。加 `--output ./work/qa-demo` 可把報告和圖片留在一個新目錄。
+- 實際角色請看[固定機位與疊圖](production-and-qa.md)。只有 Python 時，可在自己的虛擬環境執行 `python -m pip install -r requirements-lock.txt`，再直接執行 `python scripts/smoke.py`、`python scripts/inspect_rgba.py` 或 `python scripts/compare_overlay.py`。
 
-本機另有試驗性的 model3/moc3 靜態預覽入口：使用者自行準備已核驗的 PurismCore Web runtime，執行 `node scripts/purism-preview/server.mjs --runtime-root <runtime 目錄>`，再開啟輸出的 localhost 網址。也可選擇用整合入口把連結加入 Anime2.5DRig 的程式快照；原始頁面及 VTS 不會被自動修改。模型物理、動作與攝影機追蹤未在此入口驗證。準備方式、安全邊界及已知限制見 [purism-preview.md](purism-preview.md)。
+## 其他選用工具
 
-固定 frame 的疊圖用來揭露差異，不會自動把眼睛局部拉伸到「看起來符合」。透明像素任意 RGB 不當作可見缺陷；亮膚色也不應因色差門檻被挖成透明洞。生圖／Python 編修依當次使用者授權選擇，Skill 不攜帶其他角色過去的永久授權。
+| 需求 | 工具與條件 |
+| --- | --- |
+| 量測上衣、裙襬和胸章 | [座標格式與範例](garment-check.md)。`python scripts/check_garment_motion.py --help` 只用標準庫。 |
+| 整理已匯出的模型 | [VTS 打包與隔離試播](migration-and-vts.md)。用 Node.js 24 執行 `node scripts/package_vts.mjs --help`，不需 npm 安裝。PowerShell 可用 `VTUBERTAILOR_NODE` 環境變數指定執行檔。 |
+| 開發與回歸測試 | 設定 Python 環境並準備 Node.js 24 後執行 `./scripts/test.ps1`。兩個獨立網格函式庫位於 `lib/`，分別檢查關鍵形資料及網格重新投影。介面範例見 `tests/keyform-store.test.js` 和 `tests/web-grid-reproject.test.mjs`，兩者都不會寫入 Editor。 |
 
-## 驗證與資料
+## 使用過早期版本
 
-- `doctor` 檢查實際 Node、Python、workspace links、建置身分及 exporter classpath。`--forbid-root <已退役目錄>` 會拒絕任何仍解析回該目錄的執行依賴。
-- `smoke` 從隨附的合成 PSD 建立另一個專案、驗證並渲染，不修改使用者角色。
-- `verify-native` 用官方 Core 真正讀回 MOC，並渲染輸出 atlas。這和 VTS 實機截圖是不同證據；未經 Editor 開啟另存的 CMO3 也會明確標示。
-- `package-vts` 保留指定 preset 的追蹤與位置設定，僅更新新模型必要欄位。它不自動安裝、啟動 VTS 或改安全／攝影機設定。
-  `--icon`、`--idle`、`--idle-lost` 會複製對應素材；沒有提供時清空相應的舊檔案引用，避免新套件指向不存在的圖示或動畫。
-- `engine performance` 會短暫顯示一般預覽視窗以量測實際幀率，並保存畫布截圖；這不是全螢幕電腦操作，也不是 VTS 實機測試。
-- `projects/`、`.runtime/`、`local-reports/`、封存及角色原圖預設不進 git。角色資料留在使用者選定的專案目錄；公開範例僅限本次指定的 `assets/examples/` 三張圖。
-
-本機遷移／刪除舊工作區時，先依使用者指定的範圍保留並驗證必要原始碼、角色素材及成品，再把舊路徑移開進行冷啟動、建模、渲染及匯出測試，通過才刪除。完整歷史封存可使用 `archive_workspace.py`，未完成驗證的 ZIP 不可當作備份。詳細步驟見 [references/migration-and-vts.md](migration-and-vts.md)。
-
-## 開發檢查
-
-```powershell
-./scripts/test.ps1
-./scripts/test.ps1 -Engine
-```
-
-第三方引擎原有授權與 notices 保留在 `vendor/puppetloom`。snapshot 的 upstream commit、檔案來源及本機修改記錄見 `upstream.json`、`vendor/puppetloom-source-manifest.json`、`vendor/puppetloom/VTUBERTAILOR_CHANGES.md`。
-
-早期版本的驗證範圍與限制見 [validation.md](validation.md)。
-
-
-[更新與復原](../SKILL-MAINTENANCE.md) · [返回專案首頁](../README.md)
+0.3.0 專注在 Cubism 製作與檢查。早期的 `engine`、`register`、`verify-native` 和桌面預覽程式不再隨附。`smoke` 現在只驗影像工具。若舊工程仍需早期的引擎格式或匯出器，保留原安裝、素材和相依環境，在另一個資料夾使用新版。請先確認能重開和匯出，再自行決定是否退役舊環境。[歷史版本及來源](../NOTICE.md)

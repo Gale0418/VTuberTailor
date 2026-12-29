@@ -1,2 +1,0 @@
-Pillow==13.0.0
-psd-tools==1.17.4

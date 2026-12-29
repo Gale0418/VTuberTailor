@@ -1,35 +1,26 @@
 ---
 name: vtuber-tailor
-description: "在 VTuberTailor 中從 2D 角色原圖或分層素材製作、檢查與修復可動角色，處理 Live2D Cubism Editor 拆件、三分之四側臉、蛇頸、浮髮、折耳、五母音口形、衣物物理、尾巴、source asset／nativeCore／atlas 驗證、品質檢查與 VTube Studio（VTS）交付。當任務涉及 2D VTuber 角色素材、骨架／圖層、原圖保真、QA 或 VTS 套件時使用；一般插畫編修或無角色素材的圖像生成不適用。"
+description: "用 Live2D Cubism Editor 製作或修正 2D VTuber 角色。適用於原畫拆件、三分之四側臉、頸根漂移、浮髮、折耳、眨眼與母音、全身和衣物物理、逐幀疊圖與 VTube Studio 交付。可接手現有 CMO3、分層 PSD 或立繪。"
 metadata:
-  version: 0.2.0
+  version: 0.3.0
 ---
 
 # VTuberTailor
 
-以原始角色素材為視覺權威，優先沿用使用者的可編輯工程及工具，產出可追溯、可搬移且能由證據支持的 2D VTuber 角色。先盤點使用者指定的範圍與素材，再依需要讀取下列參考，不要把單一角色的尺寸、座標、版本或絕對路徑寫成通用假設。
+先確認正在編輯的 CMO3、參考原畫和播放器實際載入的模型版本。保留原始檔和舊版同機位畫面。將修改另存為可重開的 Cubism 工程。從影片取姿勢和遮擋時機，造型、比例與配色以使用者核定的原畫為準。
 
-## 選擇工作路徑
+## 依症狀選擇工作
 
-1. 先辨識素材與當前版本。確認原畫、參考動作、現用工程和播放器載入的檔案。保留原件。先做最難的角度與回正，保留同鏡位舊版供比較。
-2. 已有 CMO3 或指定 Cubism Editor，直接在 Editor 另存副本，保留分件和現有參數。讀[大角度轉頭](references/large-angle-turns.md)處理五官、折耳和浮髮，讀[全身綁定](references/cubism-rigging.md)處理口形、重心、尾巴和衣物。遇到動態拉伸或串動，依[逐幀量測](references/garment-check.md)取同姿勢基準和實際座標。只做這些操作可略過引擎安裝。
-3. 單圖或 PSD 先讀[拆件](references/source-art-and-parts.md)。需要本倉庫工具時才依[安裝指南](references/getting-started.md)準備。引擎資料和 Editor 原生工程分開管理，確認過再轉換。
-4. 交付前重開工程、匯出並核對實際載入版本。比較中立原畫、極值、中途換向及回正。分別報告差異、運動與測試範圍。依[交付流程](references/migration-and-vts.md)隔離試播，沒有使用者同意不得啟用鏡頭或覆蓋正式套件。
+1. 只有立繪或 PSD 時先看[拆件與補畫](references/source-art-and-parts.md)。從最大轉角反推遮擋範圍，保留原像素。確認補畫範圍與授權，程式化改圖需有本次使用者的明確同意。勿把舊角色的素材、座標或授權套到別人身上。
+2. 已有 CMO3 時直接在 Live2D Cubism Editor 檢查參數、變形器、網格與遮罩。先看[變形器實作](references/cubism-deformers.md)，確認換父層前後同姿勢不漂移。依[大角度轉頭](references/large-angle-turns.md)試做最難的一側，分開處理頸根、臉緣、五官和髮束。先看轉出、急停、換向、回正，再擴到另一側及俯仰組合。
+3. 表情、身體與配件看[全身綁定](references/cubism-rigging.md)。關掉物理先驗靜態鍵，再加入慣性。衣襬串動、胸章拉長或腰線裂開時，按[衣物量測](references/garment-check.md)和相同姿勢的靜態基準比較。
+4. 用[固定鏡位疊圖](references/production-and-qa.md)核對正面、兩側極值和中間幀。在 Editor 另存、重開並匯出，再依 [VTS 交付](references/migration-and-vts.md)用獨立設定試播。未獲授權勿開鏡頭、收音或覆蓋正式套件。
+5. 分別記錄原畫差異、工程重開、匯出成品、Core 與圖集畫面、VTS 實測和未驗項目。若程序未能連接 Editor 或播放器，明說實際完成的範圍。合成測試不能代替目視驗收。
 
-## 工具入口
+## 有需要才安裝工具
 
-- 從倉庫根目錄執行 `./scripts/tailor.ps1`。先用 `./scripts/tailor.ps1 engine capabilities --json` 確認引擎能力與版本；其他子命令、參數及輸出以 `./scripts/tailor.ps1 <command> --help` 為準，不猜測未確認的 CLI。
-- 包裝腳本提供 `setup`、`doctor`、`engine`、`inspect`、`compare`、`register`、`verify-native`、`package-vts`、`smoke`；`engine` 子命令透傳引擎 CLI。依本次任務選用最小必要命令，不把 smoke 或其他檢查當成視覺驗收。
-- 涉及引擎建模和畫面比對時讀[製作與檢查](references/production-and-qa.md)。
+先讀[安裝與指令](references/getting-started.md)。在倉庫根目錄執行 `./scripts/tailor.ps1 help` 查看選項。影像檢查用 `inspect`、`compare` 和 `smoke`，衣物座標用 `garment`，Editor 匯出後才用 `package-vts`。這些指令不會編輯 CMO3 或產生 MOC3。
 
-## 共通不變條件
+## 選用更新
 
-- 原圖是造型、臉部錨點、比例及材質的權威。鎖定眼睛、瞳孔、眉、鼻、嘴、臉緣等臉部錨點；只在目標確實要求時變更，並用來源疊圖核對。
-- 優先由原像素拆件；需要補遮擋時，以 `image` 補足原圖未畫出的部分，不以拉伸、複製可見像素或色差選取挖洞假裝完成。任何 Python 或其他程式化圖像編修，都必須有本次使用者對該編修方式與範圍的明確授權；過往任務的允許不是永久授權，也不可推廣成所有使用者的預設。
-- source asset 依公開 API／CLI 建立與修改，並遵守 current revision guard。canonical 專案資料不可手改；immutable reference 為每個素材各自綁定，frame 的 sourceRect 必須和其 source 對齊。
-- 把資料驗證、Core／atlas 離線畫面與 VTS 實機結果分開陳述。若 Editor 尚未另存、VTS 未實際目視或擷取失敗，直接標明狀態與證據邊界，不推論通過。
-
-
-## 技能更新（選用維護）
-
-Once per session when this Skill is invoked and Python/network access is permitted, run `python <actual-skill-root>/scripts/skill_update.py check --automatic`. Only mention UPDATE_AVAILABLE once; otherwise continue silently. The Skill installation is a junction to a full repo, not an isolated managed copy. /update only verifies and stages a release, never replaces a junction, git checkout, runtime, character project or VTS data. For explicit /update-check, /update, /rollback, /doctor, /upstream-check or channel selection, read SKILL-MAINTENANCE.md. The updater Doctor is separate from `tailor.ps1 doctor`; run the latter for engine/runtime verification. Never auto-install in the active session. No telemetry.
+每次工作階段首次使用本 Skill，若允許 Python 和網路，執行一次 `python <實際技能根目錄>/scripts/skill_update.py check --automatic`。只在有新版時通知一次。更新、回復及更新器診斷見[維護說明](SKILL-MAINTENANCE.md)。更新器只暫存已驗證的套件，不自動替換工作目錄、連結、角色工程或 VTS 設定。

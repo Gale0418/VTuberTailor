@@ -1,7 +1,9 @@
-# 來源與授權
+# 來源與使用範圍
 
-VTuberTailor 整理 2D VTuber 的原圖保真、素材配準、綁定、疊圖驗收與 VTS 交付流程。
+VTuberTailor 的程式與指南延續 [AGPL-3.0-or-later](LICENSE)。[兩張原畫參考](assets/examples/README.md)的權利與程式授權分開。角色工程、模型、個人追蹤設定、Live2D Cubism Editor、Core 和 VTube Studio 均未隨附。
 
-引擎來自 [CheshireMew/PuppetLoom](https://github.com/CheshireMew/PuppetLoom)，Copyright (c) 2026 CheshireMew，採 AGPL-3.0-or-later。相關來源、授權、修改標示及依賴 notices 保留於 vendor/puppetloom；完整授權見 LICENSE。VTuberTailor 是獨立整理的工作流程，並非 PuppetLoom 官方專案。
+## 舊版來源
 
-角色原圖、生成素材與模型不會因工具授權而改變其原有權利；本機角色資料不隨此公開 repo 發布。Live2D Core、Editor、VTube Studio 及原生 exporter 的第三方依賴各依其授權取得；repo 不散布這些 SDK binary。
+早期版本曾內附 [CheshireMew/PuppetLoom](https://github.com/CheshireMew/PuppetLoom/tree/d12c3fc6233a35285a53478ef6dff6941cdd3c10) 的修改版，Copyright (c) 2026 CheshireMew，採 AGPL-3.0-or-later。可在[最後保留該快照的版本](https://github.com/Gale0418/VTuberTailor/tree/f547e6ca2ceaa326f308bdb7832b280b977a8796/vendor/puppetloom)查閱原始碼、授權、第三方聲明及修改紀錄。部分歷史建模腳本曾使用其中的匯出器，早期輸出也曾使用 [Stretchy 寫檔器](https://github.com/maoxinxin-xd/live2d-model-sdk/tree/9de354befe60978c00efcc7ce178b270197b789a/vendor/stretchy)。
+
+白羽的側臉輪廓、五官投影、頸根和髮束顯隱是針對角色另行設計的。0.3.0 起，公開 Skill 不再包含或安裝上述專案。舊紀錄中的建置與測試數字僅適用當時版本。

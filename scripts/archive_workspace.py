@@ -256,6 +256,7 @@ def _manifest(
 ) -> dict[str, object]:
     regular = [entry for entry in entries if entry.kind == "regular"]
     return {
+        # Retain the on-disk identifier so older archive readers can still open backups.
         "format": "puppetloom-full-archive-v1",
         "created_utc": datetime.now(timezone.utc).isoformat(),
         "source_root": str(source),

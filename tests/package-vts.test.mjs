@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdtemp, mkdir, readFile, rename, rm, symlink, writeFile } from 'node:fs/promises';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { packageVts } from '../scripts/package_vts.mjs';
@@ -198,4 +200,56 @@ test('reports when motion parameter validation metadata is missing', async (t) =
     packageVts({ ...baseOptions(f, join(f.root, 'runtime')), '--idle': motionPath }),
     /export-status\.json\.parameterIds or referenced CDI3 Parameters\[\]\.Id metadata is required/,
   );
+});
+
+test('packages a uniquely named Cubism Editor export without renaming the source', async t => {
+  const f = await fixture(t);
+  const file = join(f.exp, '角色 一.model3.json');
+  await rename(join(f.exp, 'model.model3.json'), file);
+  await rm(join(f.exp, 'export-status.json'));
+  const out = join(f.root, 'runtime');
+  await packageVts(baseOptions(f, out));
+  assert.deepEqual(JSON.parse(await readFile(join(out, 'model.model3.json'), 'utf8')), f.model);
+  assert.deepEqual(JSON.parse(await readFile(file, 'utf8')), f.model);
+});
+
+test('missing or ambiguous model definitions never create output', async t => {
+  const f = await fixture(t);
+  const out = join(f.root, 'runtime');
+  await writeFile(join(f.exp, 'second.model3.json'), JSON.stringify(f.model));
+  await assert.rejects(packageVts(baseOptions(f, out)), /exactly one/);
+  await rm(join(f.exp, 'second.model3.json'));
+  await rm(join(f.exp, 'model.model3.json'));
+  await assert.rejects(packageVts(baseOptions(f, out)), /exactly one/);
+  await mkdir(out);
+});
+
+test('launching the CLI via an installed Skill link actually builds a package', async t => {
+  const f = await fixture(t);
+  const linked = join(f.root, 'installed-skill');
+  await symlink(fileURLToPath(new URL('../', import.meta.url)), linked,
+    process.platform === 'win32' ? 'junction' : 'dir');
+  const out = join(f.root, 'linked-runtime');
+  const result = spawnSync(process.execPath, [join(linked, 'scripts', 'package_vts.mjs'),
+    '--export', f.exp, '--output', out, '--name', 'Test'], { encoding: 'utf8', windowsHide: true });
+  assert.ifError(result.error);
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(JSON.parse(result.stdout).modelName, 'Test');
+  assert.deepEqual(JSON.parse(await readFile(join(out, 'model.model3.json'), 'utf8')), f.model);
+});
+
+test('an extra idle file cannot overwrite an existing motion or leave partial output', async t => {
+  const f = await fixture(t);
+  const name = 'idle.motion3.json';
+  const model = { ...f.model, FileReferences: { ...f.model.FileReferences, Motions: { Idle: [{ File: name }] } } };
+  const motion = fps => JSON.stringify({ Meta: { Duration: 2, Fps: fps, Loop: true, CurveCount: 1 },
+    Curves: [{ Target: 'Parameter', Id: 'ParamAngleX', Segments: [0, 0, 0, 1, 1] }] });
+  await writeFile(join(f.exp, 'model.model3.json'), JSON.stringify(model));
+  await writeFile(join(f.exp, name), motion(60));
+  const extra = join(f.root, name);
+  await writeFile(extra, motion(30));
+  const out = join(f.root, 'runtime');
+  await assert.rejects(packageVts({ ...baseOptions(f, out), '--idle': extra }), /already exists|EEXIST/i);
+  assert.equal(await readFile(join(f.exp, name), 'utf8'), motion(60));
+  await mkdir(out);
 });

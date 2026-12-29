@@ -4,15 +4,27 @@ on:
     paths:
       - 'skill-update.json'
       - 'SKILL.md'
-      - 'scripts/skill_update.py'
-      - 'skills/**'
+      - 'scripts/**'
+      - 'lib/**'
+      - 'tests/**'
+      - 'requirements*.txt'
+      - 'references/**'
+      - 'agents/**'
+      - 'assets/examples/**'
+      - 'README.md'
       - '.github/workflows/skill-ota.yml'
   pull_request:
     paths:
       - 'skill-update.json'
       - 'SKILL.md'
-      - 'scripts/skill_update.py'
-      - 'skills/**'
+      - 'scripts/**'
+      - 'lib/**'
+      - 'tests/**'
+      - 'requirements*.txt'
+      - 'references/**'
+      - 'agents/**'
+      - 'assets/examples/**'
+      - 'README.md'
       - '.github/workflows/skill-ota.yml'
   workflow_dispatch:
     inputs:
@@ -32,7 +44,19 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Test independent QA and packaging tools
+        shell: pwsh
+        run: |
+          ./scripts/tailor.ps1 setup
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          ./scripts/tailor.ps1 doctor --json
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          ./scripts/test.ps1
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
       - run: python scripts/skill_update.py self-test
       - run: python scripts/skill_update.py doctor
       - run: python scripts/skill_update.py package --repo-root . --out dist/skill-vtuber-tailor.zip
@@ -46,7 +70,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: '3.13'
       - run: python scripts/skill_update.py package --repo-root . --out dist/skill-vtuber-tailor.zip
       - name: Publish immutable version tag and asset
         env:

@@ -1,13 +1,15 @@
 #!/usr/bin/env node
 import { createHash, randomUUID } from 'node:crypto';
-import { copyFile, lstat, mkdir, readFile, realpath, stat, writeFile } from 'node:fs/promises';
+import { constants, copyFile, lstat, mkdir, readFile, readdir, realpath, stat, writeFile } from 'node:fs/promises';
 import { basename, dirname, extname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const HELP = `Usage: node scripts/package_vts.mjs --export <dir> --output <newRuntimeDir> --name <modelName> [options]
 
+The export directory must contain exactly one *.model3.json file.
+
 Options:
-  --preset <existingModel.vtube.json>  Copy preset settings and replace only Name, ModelID, and FileReferences
+  --preset <existingModel.vtube.json>  Keep mappings and hotkeys. Replace identity and model. Supply icon and idle files separately.
   --icon <png|jpg>                     Copy model icon into runtime package
   --idle <motion3>                     Validate and add the supplied idle motion
   --idle-lost <motion3>                Validate and add idle motion for tracking lost
@@ -143,7 +145,7 @@ async function copyAsset(sourcePath, outputRoot, relativeName) {
   const destination = resolve(outputRoot, relativeName);
   if (!inside(outputRoot, destination)) throw new Error(`Destination path escapes runtime directory: ${relativeName}`);
   await mkdir(dirname(destination), { recursive: true });
-  await copyFile(sourcePath, destination);
+  await copyFile(sourcePath, destination, constants.COPYFILE_EXCL);
   const bytes = await readFile(destination);
   return { file: relativeName.split(sep).join('/'), sha256: sha256(bytes), bytes: bytes.length };
 }
@@ -165,7 +167,10 @@ export async function packageVts(options) {
   if (inside(sourceRoot, outputRoot) || inside(outputRoot, sourceRoot)) throw new Error('Output and export directories must not overlap.');
   try { await lstat(outputRoot); throw new Error(`Output already exists; refusing to overwrite: ${outputRoot}`); }
   catch (error) { if (error.code !== 'ENOENT') throw error; }
-  const modelPath = join(sourceRoot, 'model.model3.json');
+  const models = (await readdir(sourceRoot, { withFileTypes: true }))
+    .filter(entry => entry.isFile() && /\.model3\.json$/i.test(entry.name));
+  if (models.length !== 1) throw new Error('Expected exactly one *.model3.json file in the export directory.');
+  const modelPath = await safeSourceFile(sourceRoot, models[0].name);
   const modelBytes = await readFile(modelPath);
   const model = JSON.parse(modelBytes.toString('utf8').replace(/^\uFEFF/, ''));
   const statusPath = join(sourceRoot, 'export-status.json');
@@ -243,7 +248,7 @@ export async function packageVts(options) {
     };
     const idle = await addMotion('--idle');
     const idleLost = await addMotion('--idle-lost');
-    // model3 may have optional fields; preserve all existing content, changing only supplied motion refs.
+    // Keep the original model definition. The idle settings belong to the VTS preset.
     const modelOutput = jsonBytes(model);
     await writeFile(join(outputRoot, 'model.model3.json'), modelOutput, { flag: 'wx' });
     files.push({ file: 'model.model3.json', sha256: sha256(modelOutput), bytes: modelOutput.length });
@@ -294,4 +299,7 @@ async function main() {
   } catch (error) { console.error(`package-vts failed: ${error.message}`); process.exitCode = 1; }
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await main();
+// Node resolves module URLs through junctions, but argv can retain the installed Skill path.
+const isEntry = import.meta.main ?? (process.argv[1] &&
+  (await realpath(process.argv[1]).catch(() => null)) === fileURLToPath(import.meta.url));
+if (isEntry) await main();
