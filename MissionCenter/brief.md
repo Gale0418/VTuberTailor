@@ -1,16 +1,17 @@
 <!-- Generated materialized view. Do not edit directly; rebuild from canonical MissionCenter files. -->
-<!-- mission-center-derived schema=1.0 fingerprint-format=sha256-v2-lf source-fingerprint=753cb8ca6134193b7d1d6d615a83b55fa6a60b179de9311f1f96da50e0fa26b9 -->
+<!-- mission-center-derived schema=1.0 fingerprint-format=sha256-v2-lf source-fingerprint=27a5b735f14827295bd540a8147e23452a0c16370ca1cb2ccfc20b09289fc02a -->
 # 任務簡報
 
-- 最後整理: 2026-11-04
-- 來源指紋: `753cb8ca6134193b7d1d6d615a83b55fa6a60b179de9311f1f96da50e0fa26b9`
+- 最後整理: 2026-12-29
+- 來源指紋: `27a5b735f14827295bd540a8147e23452a0c16370ca1cb2ccfc20b09289fc02a`
 - 唯一真實來源: `tasks.md`
 - 專案: MissionCenter
 - 北極星: MissionCenter workspace
 - 週期: Unassigned
 
-## 今日摘要 · 2026-11-04
-- 無
+## 今日摘要 · 2026-12-29
+- MC-013 · 把三分之四側臉、逐幀找浮髮與胸章量測整理成可重用的 Cubism Skill。README 保留用途與入口。修正瀏覽器建置、Windows 預覽與測試範圍，回歸結果見 smoke-tests.md。
+- 同日 · CodeRabbit 審查 150 檔及複審 3 檔均無問題。角色與 VTS 設定未納入公開變更。早期真人追蹤任務維持原狀。
 
 ## 重要護欄 (0)
 - 無

@@ -190,3 +190,22 @@
 - 結果僅限工具流程與合成資料。完整 model snapshot 中更動過的 keyform 未證明重映射正確；角色外觀、Core／atlas 和 VTS 真人追蹤均未由此驗收。
 - 後續加上 binding 改名／metadata 和 JSON 鍵排序的防護後，使用短測試產物根重跑 mesh guard 4/4、generated split/clone focused 5/5、core typecheck 與重新建置 CLI 後 smoke 19 layers／10 PNG 通過；最新 smoke 報告 `/private/tmp/vtt-meshguard-rename-smoke-20261030/smoke-report.json`。保守比較可能誤拒合法常數變形，仍不構成 remap correctness proof。
 - 為保留合法完整 model snapshot，後續已移除上述跨 keyform 拒絕策略；最新只阻擋未提供 snapshot 的危險寫入。最新 focused 測試 3 passed／1 skipped，typecheck、CLI build 及 synthetic smoke（19 layers／10 PNG）通過；報告 `/private/tmp/vtt-meshguard-compatible-smoke-20261030/smoke-report.json`。完整 snapshot 仍可能攜帶錯誤索引，沒有驗證 remap。
+
+## 2026-12-29 · MC-013 · Cubism Skill 0.2.0
+
+- 目標是讓新角色可以沿用製作方法，能找出回正、拉伸、串動與漏測。以合成資料驗工具，不動既有模型。
+- 使用 Skill Creator 的 quick_validate.py 分別檢查倉庫及已安裝的目錄連結，兩處均通過。使用公開文件試走「30 個參數已滿，斜轉折耳、浮髮，衣服下墜，禁止開鏡頭」的案例，補上從材料點取樣和插值的方法。
+- Windows 10、PowerShell 7、Node 24.24.0、Python 3.13.11。執行 setup 完成六個 workspace 建置，doctor 的必要項目通過。smoke 以合成角色取得 19 層、10 張 PNG。沒有配置選用的 Java 原生匯出器。
+- scripts/test.ps1 執行 Python 17 通過、1 跳過（Windows 無檔案符號連結權限），Node 81 通過、11 跳過（未提供核准的 PurismCore Web runtime）。舊版 keyform-store 已納入。另在 WSL 執行封存測試 4/4、衣物測試 7/7，涵蓋 Windows 跳過的連結測試。
+- 在引擎執行 Vitest 的 desktop-preview-state、calibration-mesh-guard、verify、renderer-texture-loading 四組共 23/23。Vite 回歸先以 Node 內建匯入重現失敗，切換 browser 入口後成功。校正證據的 Windows 長路徑失敗以縮短測試專用名稱修正，歷史還原測試保持原斷言。
+- 依 garment-check.md 的合成範例實跑。上衣和裙襬各反應 2 px，峰值各延遲一格，串動與回正殘差皆為零。額外測等邊斜切與鏡射，原先只比較外框邊長會誤過。補對角線與繞序後，兩者皆拒絕，剛體旋轉與平移仍通過。
+- 更新工具 self-test 8/8，doctor 通過。候選 ZIP 的 467 個檔案逐檔核對雜湊，檢查新指南的本機連結與路徑，新舊包裝用到的圖像及 PSD 均可對回原有 Git 物件。沒有新增角色檔、VTS 預設、影片或工作區目錄。
+- 上述範圍限於 Skill、合成資料及指定引擎回歸。未重跑整套上游測試、真人追蹤、Cubism Editor 匯出或 VTS 播放。轉頭與衣物指南中的角色數字取自先前各版實測。
+
+### CodeRabbit · MC-013
+
+已取得本次程式碼外部審查同意。CLI 0.7.6 在無遠端的暫存倉庫以空基準比較 150 個檔案，合計 1,464,241 bytes。涵蓋 scripts、tests、lib 的 41 檔、Skill 與維護文件、此次有關的引擎改動及舊核心與測試。先排除角色、媒體、SDK、安裝依賴、鎖檔、快取、建置產物、無關上游文件和個人設定。這是範圍內全檔審查，沒有把倉庫所有檔案送出。
+
+1. 第一輪回報 review_completed，清單 150/150，0 issues、0 errors。
+2. 本機另以斜切與鏡射重現外框邊長檢查的盲點。修正後只複審 scripts/check_garment_motion.py、tests/test_garment_motion.py 與 references/garment-check.md，清單 3/3，0 issues、0 errors。兩輪共使用兩次額度，未送第三次。
+3. 逐行核對完成事件、審查清單和最終 150 個檔案內容。Windows 預覽、建置、長路徑、測試遺漏與胸章盲點均由本機驗證發現。原始審查輸出留在公開紀錄之外。

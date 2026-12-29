@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "1.0",
+  "artifactType": "completion-passport",
+  "taskId": "MC-013",
+  "taskDigest": "46a7c1db41df72ffb73e50b2d0f70a96ddc1a5e6fc1f15321256377b68968b2d",
+  "status": "current",
+  "verification": {
+    "result": "pass",
+    "evidenceRefs": [
+      "MissionCenter/smoke-tests.md",
+      "MissionCenter/closeout.md",
+      "SKILL.md",
+      "references/large-angle-turns.md",
+      "references/cubism-rigging.md",
+      "references/garment-check.md"
+    ]
+  },
+  "findings": []
+}

@@ -1,7 +1,7 @@
 # Daily Log
 
 <!-- mission-center daily-log-archive schema=1 path=MissionCenter/daily-log-archive/d78d6043717e4dedd8bee15310ba7d7005d968906338fbbd8b129af1e8ba5493.md sha256=d78d6043717e4dedd8bee15310ba7d7005d968906338fbbd8b129af1e8ba5493 bytes=241106 -->
-- 最後整理： 2026-11-04
+- 最後整理： 2026-12-29
 ## 2026-11-01
 - 2026-11-01：image2live2d 另輸出 synthetic 3×3 AngleX×AngleY MOC3（20,288 bytes）；既有 VTS 內的官方 macOS Cubism Core 5.0 在不啟動 VTS 下成功載入 3 parameters、3 drawables、9 poses。四角相對中立的 face／eye／hair Core 頂點均有非零差異，indices 保持一致且 positions finite。這是合成 IRR、internal writer 與 Core 幾何讀回；沒有 PSD ingestion、atlas 畫面、私人角色或 VTS 驗收。已委派最小合成 PSD ingestion 測試，禁止 GPU／AI 權重或遠端素材上傳。
 - 2026-11-01：新增獨立 skull-share pitch 幾何試驗，參考 Open Avatar Creator 公開公式，非照搬原始碼；驗證九姿態、頭髮／五官共用座標及 winding，但沒有接入 renderer 或模型。caller staging 為可變工作區，僅最終 output 保證失敗原子性；Node 合成測試與 face-neck、pitch-surface、candidate policy 共四組通過。獨立複審建議維持 opt-in、共用單一 map，並先處理完整 frame fallback、neck cap 與 per-layer scratch；不得宣稱已有真正自然轉頭。最新 Chrome 隔離合成回歸 304 個 PASS、0 FAIL，測試前後 sentinel 不變；非角色視覺或 VTS 驗收，測試分頁及本次 server 已關閉。源碼與測試備份於 git ignored 的小型程式快照，不含 PSD 或角色素材。
@@ -231,3 +231,8 @@
 - 2026-11-02：本機約0.9GiB，無 Vitest/VTS 程序。獨立靜態審查 desktop ParameterInspector：主參數目前用 resolveParameterValues 顯示；九宮格與快捷滑桿仍顯示 raw semantic 輸入，active behavior/expression 或參數repeat/clamp 時可能與渲染有效值不同。這可能是刻意呈現可編輯輸入而非缺陷，不能逕自把 slider value 換為結果導致反饋/跳動；需設計清楚標籤或有效值指示並測交互，暫未改。真角色與最新版 preview 測試仍未完成，等待使用者處理容量的回覆。
 - 2026-11-03：本次 CodeRabbit 審查涵蓋 46 個程式／測試檔，發現 2 項問題（`relay-info` 雙斜線、Windows `tmpdir`），均已修正。當前 Node tests 為 80 pass／12 skip，calibration overrides 19/19；Node v22 僅屬非正式版本驗證。macOS 執行 `test.ps1 -Engine` 因 Windows Python runtime 失敗，系統 Python 3.9 缺 NumPy；以 Python 3.11 搭配既有、非 lock 精確版本 cache 的 image QA 與 archive smoke 分別 7/7、4/4。已核驗 runtime 的 synthetic editor integration 實際 14/14 pass、0 skip，但不代表 VTS／實機驗收；其他完整驗收仍待執行，未宣稱整體通過，也未變更 tasks lifecycle。
 - 2026-11-03：engine suite（Mac／Node 22）更新結果為原始 53/56 test files、372/379 tests 通過；3 項缺 Windows 指定 `Java.exe`、3 項需要 Windows Photoshop COM，原始 60 秒測試仍不通過。依 111 秒實測，正式專案 `vendor/puppetloom/packages/core/test/eye-closure-proposal.test.ts` 的個別上限已由 60 調至 180 秒；獨立診斷副本該測項 1/1 通過、耗時約 111 秒，其餘來源相同。正式測試尚未完整重跑，原 suite 結果不變，不能標成全過；既有 tasks lifecycle 保持不變。
+
+## 2026-12-29
+
+- MC-013 · 把三分之四側臉、逐幀找浮髮與胸章量測整理成可重用的 Cubism Skill。README 保留用途與入口。修正瀏覽器建置、Windows 預覽與測試範圍，回歸結果見 smoke-tests.md。
+- 同日 · CodeRabbit 審查 150 檔及複審 3 檔均無問題。角色與 VTS 設定未納入公開變更。早期真人追蹤任務維持原狀。

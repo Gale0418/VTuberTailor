@@ -2,17 +2,19 @@
 
 ## Cycle
 
-`main-review`（本輪 CodeRabbit 修正與 main 發布）
+`cubism-skill-02`（MC-013）
 
 ## Goal
 
-完成 CodeRabbit review，驗證及修正真問題；更新 README 與 MissionCenter，提交並上傳 `main`，不保留分支。
+讓創作者能用自己的素材重現大角度轉頭與衣物綁定的驗收流程。公開工具與技術經驗，角色原件及個人 VTS 設定留在本機。以合成測試、套件驗證與 CodeRabbit 審查守住交付範圍，沿用 `main`。
 
 ## Labels
 
 `execution`, `verification`, `closeout`
 
 ## Activity log
+
+- 2026-12-29 · MC-013。將原生 Cubism 工程與引擎兩條流程分開。舊預覽及真人追蹤的待辦保留歷史狀態。新工具驗的是成對座標，沒有把合成測試算成模型或直播機驗收。
 
 - 2026-10-26｜建立本輪任務中心紀錄；Rust `init` 回傳 `argument_error`，改以 Markdown 建立並由 Rust CLI 驗證／同步，未使用 Python fallback。
 - 2026-10-26T09:06:57Z（台北 17:06）｜CodeRabbit review-1 開始｜150 unique files、1,319,318 bytes；來源 9b038c6，逐檔 SHA 一致，排除 binary/private/lockfiles 與無關大型文件。
@@ -25,7 +27,7 @@
 - 2026-10-26T09:53:23Z（台北 17:53）｜首次公開發布完成｜commit `e6504fd8bf4d4457e8526543130bd5b56e1110f4` 推送 `main`，push exit 0；GitHub ref `main` 獨立核實同 SHA，README 與三張已授權 PNG 的 metadata／blob SHA 與本機相符；工作樹乾淨、只有 `main` 分支且與 `origin/main` 同步。發布詳情見 `smoke-tests.md`。後續只更新最終 receipt／closeout 任務紀錄，屬收據同步，不是程式或圖片首次發布。
 - 2026-10-26T10:07Z｜MC-004 由 Review→Done；MC-001 依序 In Progress→Review→Done，正式 Rust passport gates 均 committed。MC-001～MC-004 全為 Done；程式、README 與三圖已在遠端。待 root 僅推送此後的 MissionCenter 收尾收據，並記錄第二次 docs-only commit，不宣稱其尚未完成。
 
-## Open comments
+## 先前發布紀錄 · 2026-10-26
 
 - MC-002、MC-003 均已完成正式 passport gate 與 Review→Done transition。
-- 所有 task／Epic 均 Done；程式、README 與授權三圖已發布至 main。待任務中心收尾收據由 root 另行 commit/push；此為已完成發布的記錄同步，非程式／圖片發布阻塞。
+- 當時的 MC-001～004 已結案，程式、README 與授權三圖已發布至 main。其後任務的狀態見 tasks.md。
