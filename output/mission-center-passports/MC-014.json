@@ -9,8 +9,7 @@
     "evidenceRefs": [
       "MissionCenter/smoke-tests.md",
       "MissionCenter/closeout.md",
-      "vendor/puppetloom/VTUBERTAILOR_CHANGES.md",
-      "vendor/puppetloom/package-lock.json"
+      "MissionCenter/history/desktop-sources.md"
     ]
   },
   "findings": []

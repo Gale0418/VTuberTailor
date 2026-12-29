@@ -1,5 +1,5 @@
 <!-- Generated materialized view. Do not edit directly; rebuild from canonical MissionCenter files. -->
-<!-- mission-center-derived schema=1.0 fingerprint-format=sha256-v2-lf source-fingerprint=59f1057a5abf1db8497419bbec16999a99f63d80a53d9c42ad286ceb424fffa0 -->
+<!-- mission-center-derived schema=1.0 fingerprint-format=sha256-v2-lf source-fingerprint=34513d7d037986998202d37f535e13f465e4d5c48758b53b729ec36244568f60 -->
 # 當前工作集
 
 - 唯一真實來源: `tasks.md`

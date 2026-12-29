@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "1.0",
+  "artifactType": "completion-passport",
+  "taskId": "MC-017",
+  "taskDigest": "14ea6c5da46d2fc36f274787101f9a39e534cb7a7f5ff86854a333f4157ba551",
+  "status": "current",
+  "verification": {
+    "result": "pass",
+    "evidenceRefs": [
+      "MissionCenter/smoke-tests.md",
+      "MissionCenter/closeout.md",
+      "SKILL.md",
+      "references/cubism-deformers.md",
+      "references/getting-started.md",
+      "references/migration-and-vts.md"
+    ]
+  },
+  "findings": [
+    {
+      "id": "MC017-CR-doctor",
+      "severity": "High",
+      "disposition": "fixed"
+    },
+    {
+      "id": "MC017-CR-pwsh",
+      "severity": "High",
+      "disposition": "fixed"
+    },
+    {
+      "id": "MC017-CR-grid",
+      "severity": "High",
+      "disposition": "rejected-with-counterevidence"
+    },
+    {
+      "id": "MC017-local-junction",
+      "severity": "High",
+      "disposition": "fixed"
+    },
+    {
+      "id": "MC017-local-collision",
+      "severity": "High",
+      "disposition": "fixed"
+    }
+  ]
+}

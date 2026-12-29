@@ -1,7 +1,7 @@
 # Daily Log
 
 <!-- mission-center daily-log-archive schema=1 path=MissionCenter/daily-log-archive/d78d6043717e4dedd8bee15310ba7d7005d968906338fbbd8b129af1e8ba5493.md sha256=d78d6043717e4dedd8bee15310ba7d7005d968906338fbbd8b129af1e8ba5493 bytes=241106 -->
-- 最後整理： 2026-12-29
+- 最後整理： 2026-12-30
 ## 2026-11-01
 - 2026-11-01：image2live2d 另輸出 synthetic 3×3 AngleX×AngleY MOC3（20,288 bytes）；既有 VTS 內的官方 macOS Cubism Core 5.0 在不啟動 VTS 下成功載入 3 parameters、3 drawables、9 poses。四角相對中立的 face／eye／hair Core 頂點均有非零差異，indices 保持一致且 positions finite。這是合成 IRR、internal writer 與 Core 幾何讀回；沒有 PSD ingestion、atlas 畫面、私人角色或 VTS 驗收。已委派最小合成 PSD ingestion 測試，禁止 GPU／AI 權重或遠端素材上傳。
 - 2026-11-01：新增獨立 skull-share pitch 幾何試驗，參考 Open Avatar Creator 公開公式，非照搬原始碼；驗證九姿態、頭髮／五官共用座標及 winding，但沒有接入 renderer 或模型。caller staging 為可變工作區，僅最終 output 保證失敗原子性；Node 合成測試與 face-neck、pitch-surface、candidate policy 共四組通過。獨立複審建議維持 opt-in、共用單一 map，並先處理完整 frame fallback、neck cap 與 per-layer scratch；不得宣稱已有真正自然轉頭。最新 Chrome 隔離合成回歸 304 個 PASS、0 FAIL，測試前後 sentinel 不變；非角色視覺或 VTS 驗收，測試分頁及本次 server 已關閉。源碼與測試備份於 git ignored 的小型程式快照，不含 PSD 或角色素材。
@@ -241,3 +241,7 @@
 
 - MC-015 · 2026-12-29，`ebd5e88` 修補桌面打包鏈與 Pillow。完整 npm audit 已歸零。六個工作區重建後，合成專案指紋和全部 10 張 PNG 與更新前一致。本機 Windows 以及 GitHub 的 Windows 和 macOS Runner 都已驗證封裝與隔離啟動。
 - MC-016 · 逐一核對 44 則 Dependabot 警示，43 則已修復。#44 尚無修補版，保留追蹤並加上影像流程回歸測試。
+
+## 2026-12-30
+
+- MC-017 · [6072487](https://github.com/Gale0418/VTuberTailor/commit/6072487d1be53c8a73e857bdb2f8c1819014d9c2) 移出舊引擎、桌面工作流程和舊版成品示例。整理白羽先試最難的一側、校正四角和逐層插入變形器的做法。新工具能讀取 Editor 自訂檔名。已驗證乾淨安裝與經連結執行的測試套件，無須角色或攝影機。

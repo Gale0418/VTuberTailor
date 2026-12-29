@@ -7,7 +7,7 @@
   "verification": {
     "result": "pass",
     "evidenceRefs": [
-      "references/code-review-2026-10-26.md",
+      "MissionCenter/history/code-review-2026-10-26.md",
       "MissionCenter/smoke-tests.md",
       "MissionCenter/decisions.md"
     ]

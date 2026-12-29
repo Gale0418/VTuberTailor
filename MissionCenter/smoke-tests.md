@@ -25,7 +25,7 @@
 
 - 如何測試：核對公開安全的逐項 review 表，確認總數、修正／反證 disposition，並核對其中記錄的 targeted 驗證摘要。
 - 預期結果：review 狀態為 completed；9 項 findings 均有明確處置；每項處置有簡要查證或驗證依據。
-- 實際觀察：[Review 摘要](../references/code-review-2026-10-26.md)記錄 150 個 reviewed files、9 issues（2 major、7 minor）、0 errors；8 項成立並修正，一項 issue 6 以路徑實值相同及兩種 equality 實測反證拒絕。針對性檢查結果亦列於同一摘要。
+- 實際觀察：[Review 摘要](history/code-review-2026-10-26.md)記錄 150 個 reviewed files、9 issues（2 major、7 minor）、0 errors；8 項成立並修正，一項 issue 6 以路徑實值相同及兩種 equality 實測反證拒絕。針對性檢查結果亦列於同一摘要。
 - 結果：Pass（僅驗證第一輪 review 完成與逐項處置紀錄；不是整合／smoke 測試、第二輪 review 或發布通過）。
 - 日期：2026-10-26
 - 任務 ID：MC-002
@@ -34,7 +34,7 @@
 
 - 如何測試：root 執行受影響 Node／Python／image／vendor regression suites，以及 19-layer smoke workflow。
 - 預期結果：受影響回歸檢查通過、預期輸出影像可生成；匯出目錄搬移後仍能由官方 Core 讀取，VTS runtime 引用有效。
-- 實際觀察：最終 [Review 摘要](../references/code-review-2026-10-26.md)記錄 Node 20/20、Python 10 passed/1 skipped（junction pass）、vendor 9 files/53 tests、六個 workspace build、19-layer smoke 產生 10 PNG；實際搬移匯出目錄後官方 Core 讀取 77 poses、14 frames、0 failures、最大誤差 0.49328 px 以內，VTS runtime references valid；final doctor ready=true。
+- 實際觀察：最終 [Review 摘要](history/code-review-2026-10-26.md)記錄 Node 20/20、Python 10 passed/1 skipped（junction pass）、vendor 9 files/53 tests、六個 workspace build、19-layer smoke 產生 10 PNG；實際搬移匯出目錄後官方 Core 讀取 77 poses、14 frames、0 failures、最大誤差 0.49328 px 以內，VTS runtime references valid；final doctor ready=true。
 - 結果：Pass（限摘要列明的最終本機 checks 與合成 fixture Core/VTS 引用驗證；未啟動 VTS，不代表發布已完成）。
 - 日期：2026-10-26
 - 任務 ID：MC-003
@@ -249,3 +249,29 @@
 | profile · `scripts/check_desktop_package.mjs` | `apps/desktop/electron/main.ts` 在初始化時優先取用 PUPPETLOOM_E2E_USER_DATA，沒有開發模式限制。實機檢查 app.isPackaged 與 app.getPath('userData') 都符合預期。 |
 | electron · `build/windows/electron-builder.yml` | 依賴宣告、鎖檔、實際安裝與打包程式的版本皆為 42.11.18。 |
 | lock · `vendor/puppetloom/package.json` | 送審範圍外的鎖檔有同步更新。本機及 Windows Runner 均以 npm ci 全新安裝，npm ls 確認覆寫只落在指定的版本範圍。 |
+
+## 2026-12-30 · MC-017 · Cubism Editor 指南與獨立工具
+
+[程式與指南 6072487](https://github.com/Gale0418/VTuberTailor/commit/6072487d1be53c8a73e857bdb2f8c1819014d9c2) · [變形器操作](../references/cubism-deformers.md) · [安裝與舊版使用說明](../references/getting-started.md) · [自動驗證](https://github.com/Gale0418/VTuberTailor/actions/runs/52588420095)
+
+- 界線。原先 524 個追蹤檔案，含 401 個 vendor 檔案。保留 Git 歷史，核對舊版封存與還原來源。現版不追蹤 vendor，沒有改動本機角色、Editor 工程、VTS 或舊版匯出器。歷史紀錄仍可由固定版本連結查閱。
+- 入門測試。用 Git 索引建立沒有 vendor、node_modules 或既有虛擬環境的副本。以 PowerShell 7 執行 setup、doctor、smoke 及 compare。指定不可用的 Node 路徑，影像功能仍通過。Python 3.13.11、NumPy 2.5.4、Pillow 13.0.0，pip check 通過。相同圖片可見 RGB 最大差和透明度平均差均為 0，已知單像素差異的最大值為 24，測試也能抓到刻意模擬的漏檢。
+- 回歸。Windows 初次跑乾淨副本時，Python 程序在影像測試途中結束，沒有例外訊息。另行啟用診斷分開跑，再用 test.ps1 複驗。最終 Python 21 項通過、1 項因 Windows 檔案符號連結權限跳過。Node 32 項全數通過，包括合成網格與 VTS 測試。沒有把模擬檔當成有效模型試播。
+- 更新器。執行 quick_validate、skill_update.py self-test、doctor 及 package。自測 8 項通過，ZIP 共 43 個清單檔案，逐檔核對 SHA-256、指南連結及兩張原畫參考圖。沒有發布 Release。
+- 文件依據。核對製作紀錄、官方父子層設定、角度 XY 和四角覆寫說明。沒有在本輪重新綁定、重開 Cubism 工程或進行 Core、VTS 和真人追蹤驗收。
+
+### 跨平台驗證
+
+[Ubuntu](https://github.com/Gale0418/VTuberTailor/actions/runs/52588420095/job/162723267143) 和 [Windows](https://github.com/Gale0418/VTuberTailor/actions/runs/52588420095/job/162723267786) 的全新 checkout 都通過 22 項 Python、32 項 Node、8 項更新器自測及 43 檔封裝。兩邊皆實際執行了本機因權限跳過的連結測試。[macOS 工作紀錄](https://github.com/Gale0418/VTuberTailor/actions/runs/52588420095/job/162723267545)也確認 22 項 Python、32 項 Node、8 項更新器自測及 43 檔封裝全部通過。
+
+### 複核與處置
+
+CodeRabbit 在獨立副本審查 26 個變更小檔，未傳送角色、二進位檔、整份舊引擎或產生的鎖檔。三項均為 Major。另做兩項實際呼叫測試。暫存審查副本已清理。
+
+| 項目 | 如何複驗與處理 |
+| --- | --- |
+| CR-doctor | 模擬診斷退出碼 19，後續測試回傳 0。原 CI 會誤報成功，加入逐步退出碼檢查後正確保留 19。 |
+| CR-pwsh | 移除搜尋路徑中的 pwsh，原先直接執行 Node 測試失敗。現在僅在獨立 Node 測試找不到執行檔時跳過三項 PowerShell 整合測試。正式測試入口指定可執行檔，仍需通過。 |
+| CR-grid | 乾淨副本與 ZIP 都有 lib/web-grid-reproject.mjs。測試已實際匯入兩個具名輸出並驗證運算，不需改動。 |
+| local-junction | 由安裝連結執行時原先回傳成功卻沒輸出。修正 Node 入口判斷，從實際安裝路徑打包，讀回中文名稱和模型引用。 |
+| local-collision | 原來額外的待機動作可能覆寫原模型引用的同名檔案。加入排他複製，合成測試驗證原檔內容不變，失敗後也不留下半成品。 |

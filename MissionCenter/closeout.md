@@ -1,14 +1,14 @@
 # Closeout
 
 - Schema: 1.0
-- Cycle: desktop-015
-- Closed at: 2026-12-29T10:48:19+08:00
+- Cycle: cubism-standalone-017
+- Closed at: 2026-12-30T02:47:51+08:00
 - Fingerprint format: mission-center-closeout-v2
-- Source fingerprint: c98788761874354d20db4a58566e231f9729db704063b711ca6a54d80586bf23
-- Tasks: 16
-- 摘要: 本輪核對桌面打包和影像依賴。修補 ebd5e88 已推送 main，逐項證據見 dependency-review-2026-12-29.md。
-- 已完成: MC-015 完整與正式 npm audit 都為 0。Windows x64、macOS arm64 均建立套件並隔離啟動。GitHub 自動確認 43 則已修復。CodeRabbit 的 4 項疑慮均有反證。
-- 未完成: MC-016 追蹤上游尚未修補的 Pillow ImageMath 中風險 #44。未做系統安裝與簽章、選用 PurismCore Web、原生匯出及真人追蹤驗收。
-- 風險: PNG 檢查與疊圖不載入 ImageMath，仍需等上游修補及重新掃描。打包工具升版後應重新評估相依覆寫。
-- 冒煙測試: 六工作區建置和型別檢查、引擎 144 項與分層 31 項通過。19 層專案指紋和 10 張 PNG 一致。Python 18 項通過，WSL 補驗符號連結。Node 81 項通過、11 項選用測試跳過。
-- 回顧: 依清單和公告編號對帳。保留打包器，限縮依賴覆寫的範圍，再驗證實際輸出、啟動和既有功能。
+- Source fingerprint: 3b77f35851287047c06edb249091e19b4473535afd0a657dd5e0d30c19e6a2e4
+- Tasks: 17
+- 摘要: VTuberTailor 0.3.0 改以 Cubism Editor 的大角度轉頭、局部變形器、疊圖及試播流程為主。實作與指南已推送 main 的 6072487。
+- 已完成: 移出 401 個 vendor 檔案與舊版工具鏈，保留歷史與授權。獨立 QA、VTS 打包、已安裝連結和 43 檔 Skill 封裝通過檢查。
+- 未完成: MC-016 的 Pillow 公告持續追蹤。本次沒有發布 Release，沒有重做模型或重新啟動 VTS。
+- 風險: 原有引擎專案須保留對應的舊環境。新工具不產生 CMO3、MOC3 或代替實機驗收。
+- 冒煙測試: GitHub 的 Windows 和 Linux 各 22 項 Python、32 項 Node 及 8 項更新器自測通過。CodeRabbit 3 項中修正 2 項、1 項有反證。另修復安裝路徑與同名覆寫。
+- 回顧: 先做最難一側的正面、半途、側臉及回正，再加另一側與全身。換父層先比中立及斜角，少做無法驗證臉型的重複建置。
