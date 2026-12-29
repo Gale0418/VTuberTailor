@@ -18,3 +18,24 @@ dist/
 /MissionCenter/.mission-center/operations/
 /vendor/puppetloom/D:/
 /vendor/puppetloom/skills/live2d-puppet/assets/blue-whale-maid-reference/
+
+# Keep local character projects separate from the public Skill, even in a shared checkout.
+/atelier/
+/build/
+/kit/
+/native/
+/performance/
+/proof/
+/release/
+/rig/
+/source/
+/work/
+/package.json
+/package-lock.json
+/SOP.TXT
+*.cmo3
+*.can3
+*.moc3
+*.vtube.json
+*.psd
+*.psb

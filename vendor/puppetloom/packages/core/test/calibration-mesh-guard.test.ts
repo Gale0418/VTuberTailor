@@ -11,7 +11,8 @@ import {
   saveCalibrationPatch
 } from "../src/index.js";
 
-const outputs = ["indexed", "plain", "explicit-model", "historical"].map((name) => artifactPath(`calibration-mesh-guard-${name}-${process.pid}-${Date.now()}`));
+// Leave room for nested revision evidence and PNG names on Windows.
+const outputs = ["idx", "plain", "model", "hist"].map((name) => artifactPath(`mg-${name}-${process.pid}-${Date.now().toString(36)}`));
 
 beforeAll(async () => {
   await Promise.all(outputs.map((output) => createProject({ input: resolve("test/fixtures/semantic.psd"), output, seed: 42 })));
@@ -122,7 +123,7 @@ describe("calibration mesh indexed-data guard", () => {
       operations: [{
         op: "upsert-binding",
         binding: {
-          id: "synthetic-historical-indexed-binding",
+          id: "hist-binding",
           parameterIds: [yaw.id],
           target: { kind: "layer", id: layer.id },
           keyforms: [

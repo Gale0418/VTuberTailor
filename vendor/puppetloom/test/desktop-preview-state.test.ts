@@ -1,3 +1,6 @@
+import { isBuiltin } from "node:module";
+import { fileURLToPath } from "node:url";
+import { build } from "vite";
 import { describe, expect, it } from "vitest";
 import { neutralMotionState } from "../packages/core/src/deform.js";
 import { resolveMotionState } from "../packages/core/src/model.js";
@@ -13,6 +16,22 @@ function state(parameters?: Record<string, number>): MotionState {
 }
 
 describe("desktop preview semantic sliders", () => {
+  it("bundles the preview helpers for the browser without Node built-ins", async () => {
+    const entry = fileURLToPath(new URL("../apps/desktop/src/editor/preview-state.ts", import.meta.url));
+    await build({
+      configFile: false,
+      logLevel: "silent",
+      plugins: [{
+        name: "reject-node-builtins",
+        enforce: "pre",
+        resolveId(id, importer) {
+          if (isBuiltin(id)) this.error(`Browser preview imports ${id} from ${importer}`);
+        }
+      }],
+      build: { lib: { entry, formats: ["es"] }, write: false, minify: false }
+    });
+  });
+
   it("keeps a quick slider effective after an explicit parameter edit", () => {
     const value = project([{ id: "yaw", name: "Yaw", group: "Head", kind: "continuous", min: -1, default: 0, max: 1, semantic: "head-yaw" }]);
     const next = previewStateWithField(value, state({ yaw: 0.8 }), "headYaw", -0.4);

@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
-import { O_NOFOLLOW, O_RDONLY } from "node:constants";
-import { realpath, readFile, open, stat } from "node:fs/promises";
+import { constants } from "node:fs";
+import { realpath, readFile, open, stat, lstat } from "node:fs/promises";
 import { createServer } from "node:http";
 import { basename, extname, isAbsolute, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -47,21 +47,24 @@ async function containedFile(rootPath, relativePath, { maxBytes = MAX_RUNTIME_FI
   if (outsideRoot(rootPath, lexical)) fail(`runtime 路徑越界：${relativePath}`);
   const target = await realpath(lexical).catch(() => fail(`runtime 檔案不存在：${relativePath}`, "MISSING_RUNTIME"));
   if (outsideRoot(rootPath, target)) fail(`runtime symlink 越界：${relativePath}`);
-  const info = await stat(target);
+  const info = await lstat(target, { bigint: true });
   if (!info.isFile()) fail(`runtime 不是檔案：${relativePath}`);
   if (info.size > maxBytes) fail(`runtime 檔案過大：${relativePath}`);
-  return { target, size: info.size };
+  return { target, info };
 }
 
-async function readStableFile(path, maxBytes) {
-  const handle = await open(path, O_RDONLY | O_NOFOLLOW);
+async function readStableFile({ target, info: expected }, maxBytes) {
+  // Windows omits O_NOFOLLOW. In all cases verify the open file before reading.
+  const handle = await open(target, constants.O_RDONLY | (constants.O_NOFOLLOW ?? 0));
   try {
-    const info = await handle.stat();
+    const info = await handle.stat({ bigint: true });
+    if (info.dev !== expected.dev || info.ino !== expected.ino || info.size !== expected.size)
+      fail("runtime 檔案在開啟前改變");
     if (!info.isFile()) fail("runtime 不是檔案");
     if (info.size > maxBytes) fail("runtime 檔案過大");
     const bytes = await handle.readFile();
-    if (bytes.byteLength !== info.size) fail("runtime 檔案大小在讀取時改變");
-    return { bytes, size: info.size };
+    if (bytes.byteLength !== Number(info.size)) fail("runtime 檔案大小在讀取時改變");
+    return { bytes, size: bytes.byteLength };
   } finally {
     await handle.close();
   }
@@ -90,7 +93,7 @@ async function validateRuntimeRootInternal(runtimeRoot, trustedHashes) {
   let totalBytes = 0;
   for (const fileName of expectedFileNames) {
     const file = await containedFile(root, fileName);
-    const stable = await readStableFile(file.target, MAX_RUNTIME_FILE_BYTES);
+    const stable = await readStableFile(file, MAX_RUNTIME_FILE_BYTES);
     totalBytes += stable.size;
     if (totalBytes > MAX_RUNTIME_TOTAL_BYTES) fail("runtime 總大小超過限制");
     const actualHash = createHash("sha256").update(stable.bytes).digest("hex");

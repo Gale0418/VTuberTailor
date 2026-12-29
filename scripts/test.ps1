@@ -7,7 +7,7 @@ Push-Location $script:TailorRoot
 try {
     & (Get-TailorPython) -m unittest discover -s tests -p 'test_*.py' -v
     if ($LASTEXITCODE -ne 0) { throw 'Python helper tests failed.' }
-    & $node --test 'tests/*.test.mjs'
+    & $node --test 'tests/*.test.mjs' 'tests/*.test.js'
     if ($LASTEXITCODE -ne 0) { throw 'Node helper tests failed.' }
     if ($Engine) {
         Push-Location $script:EngineRoot

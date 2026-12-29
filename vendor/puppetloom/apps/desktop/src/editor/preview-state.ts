@@ -1,4 +1,4 @@
-import { resolveParameterValues } from "@puppetloom/core";
+import { resolveParameterValues } from "@puppetloom/core/browser";
 import type { MotionParameterSemantic, MotionState, PuppetLoomProject } from "@puppetloom/core";
 
 /** The semantic fields mirrored by core/model.ts when resolving authored parameters. */

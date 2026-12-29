@@ -151,9 +151,17 @@ test("fixed runtime hash and realpath checks fail closed", async (t) => {
   const outside = await mkdtemp(join(tmpdir(), "purism-preview-outside-"));
   t.after(() => Promise.all([rm(root, { recursive: true, force: true }), rm(outside, { recursive: true, force: true })]));
   await writeRuntime(root);
+  await assert.rejects(() => validateRuntimeRoot(root), /runtime hash 不符/);
   await writeFile(join(outside, "LICENSE-PurismCore-MIT"), "external");
   await rm(join(root, "LICENSE-PurismCore-MIT"));
-  await symlink(join(outside, "LICENSE-PurismCore-MIT"), join(root, "LICENSE-PurismCore-MIT"));
+  const link = join(root, "LICENSE-PurismCore-MIT");
+  try {
+    await symlink(join(outside, "LICENSE-PurismCore-MIT"), link);
+  } catch (error) {
+    if (process.platform !== "win32" || error.code !== "EPERM") throw error;
+    // An unprivileged Windows account can still exercise the realpath escape check.
+    await symlink(outside, link, "junction");
+  }
   await assert.rejects(() => validateRuntimeRoot(root), /symlink 越界/);
 });
 

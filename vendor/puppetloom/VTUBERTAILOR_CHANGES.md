@@ -95,3 +95,7 @@ CLI 工作區 helper 讀取子程序 stdout/stderr 時使用 UTF-8 stream decode
 2026-11-02 offline 局部視窗：逐層入口新增可選畫布正規化 viewport，局部與直接遮罩以同一座標映射並裁切至視窗，非方形 aspect-fit 留白維持透明；預設完整畫布保留既有行為，極小或無效比例在分配輸出前拒絕。PNG 入口共用輸出像素 backing store 避免額外 RGBA 複製。合成 ROI 與同尺寸全圖裁切及 PNG decode 比對；未驗證真角色、Core/atlas、VTS 或實際記憶體上限。
 
 2026-11-02 緊急容量恢復說明：上一項 viewport / PNG backing-store 優化暫存於 local-reports/viewport-draft-20261102，尚未包含於目前 source 或 runtime；逐層 renderer 與 render suite streaming 選項維持。為恢復舊成功 CLI 建置，僅回退該次 viewport 差異，source 及 dist 雜湊均與既有 build identity 相符；空間恢復後需審視草稿及重新套用、建置與驗證。
+
+2026-12-29 桌面預覽打包修正。編輯器改由既有 `@puppetloom/core/browser` 匯入 `resolveParameterValues`，避免 Vite 載入依賴 Node 檔案系統的 PSD 等模組。參數解析邏輯維持不變。新增 Vite 記憶體打包測試，遇到直接或間接匯入 Node 內建模組時即失敗。
+
+2026-12-29 縮短校正網格測試專用的暫存目錄和合成鍵名稱，避免 Windows 上歷史版本證據的 PNG 路徑過長。保持原有還原檢查及輸出隔離，未修改產品路徑限制。
